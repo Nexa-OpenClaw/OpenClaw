@@ -100,6 +100,18 @@ public final class CustomizationFragment extends DialogFragment {
                 "Open Links in External Browser",
                 "Open web links in your default browser instead of Instagram's in-app browser.");
 
+        addSectionHeader(list, theme, "Playback & Stories");
+        addSwitchRow(list, theme,
+                "keep_screen_on",
+                true,
+                "Keep Screen On While Playing Video",
+                "Prevent screen timeout during reels and videos.");
+        addSwitchRow(list, theme,
+                "keep_story_playing_zoom",
+                true,
+                "Keep Stories Playing on Zoom",
+                "Keep stories playing while you pinch-to-zoom on them.");
+
         addSectionHeader(list, theme, "Fixes");
         addSwitchRow(list, theme,
                 "remove_build_expired",

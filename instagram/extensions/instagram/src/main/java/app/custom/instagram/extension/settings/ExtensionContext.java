@@ -1,7 +1,10 @@
 package app.custom.instagram.extension.settings;
 
+import android.app.Application;
 import android.content.Context;
 import android.content.SharedPreferences;
+
+import app.custom.instagram.extension.media.ScreenKeepOn;
 
 /**
  * Holds the Instagram application context and local SharedPreferences for Customization toggles.
@@ -18,6 +21,9 @@ public final class ExtensionContext {
         if (context == null) return;
         Context app = context.getApplicationContext();
         appContext = app != null ? app : context;
+        if (appContext instanceof Application) {
+            ScreenKeepOn.registerCallbacks((Application) appContext);
+        }
     }
 
     public static Context getContext() {
