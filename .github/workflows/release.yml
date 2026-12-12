@@ -37,7 +37,7 @@ jobs:
       - name: Find built mpp
         id: mpp
         run: |
-          MPP=$(find patches/build/libs -name "*.mpp" | head -n 1)
+          MPP=$(find patches/build/libs -maxdepth 1 -name "*.mpp" ! -name "*-javadoc.mpp" ! -name "*-sources.mpp" | head -n 1)
           echo "file=instagram/$MPP" >> "$GITHUB_OUTPUT"
 
       - name: Create Release
