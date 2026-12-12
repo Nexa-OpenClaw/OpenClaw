@@ -32,7 +32,9 @@ jobs:
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :patches:buildAndroid --no-daemon
+        run: |
+          ./gradlew :extensions:instagram:syncExtension --no-daemon
+          ./gradlew :patches:buildAndroid --no-daemon
 
       - name: Find built mpp
         id: mpp
