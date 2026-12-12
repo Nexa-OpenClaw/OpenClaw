@@ -8,6 +8,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 internal const val EXTENSION_PACKAGE = "Lapp/custom/instagram/extension"
+internal const val EXTENSION_ROOT = "Lapp/custom/instagram/extension"
 internal const val EXTENSION_CONTEXT_CLASS = "$EXTENSION_PACKAGE/settings/ExtensionContext;"
 private const val INSTAGRAM_APPLICATION = "Lcom/instagram/app/InstagramAppShell;"
 private const val CONTEXT_CALL = "$EXTENSION_CONTEXT_CLASS->setContext(Landroid/content/Context;)V"

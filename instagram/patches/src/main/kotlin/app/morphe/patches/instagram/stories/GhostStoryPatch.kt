@@ -5,10 +5,10 @@ import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patches.instagram.misc.extension.EXTENSION_PACKAGE
+import app.morphe.patches.instagram.misc.extension.classesLoadingString
 import app.morphe.patches.instagram.misc.extension.instagramExtensionPatch
 import app.morphe.patches.instagram.misc.settings.customizationSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.util.classesLoadingString
 import app.morphe.util.loadsString
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -38,7 +38,14 @@ val ghostStoryPatch = bytecodePatch(
         val request = findMethodLoadingBoth(SEEN_PATH, FORCE_SEEN_KEY, "story seen request")
         val batchType = request.definingClass
 
-        val storeReader = findMethodLoadingBoth(PENDING_PREFIX, PENDING_READ, "PendingReelSeenStateStore")
+        val storeReader = classesLoadingString(PENDING_READ).flatMap { owner ->
+            owner.methods.filter { method ->
+                !(method.parameterTypes.map(Any::toString) == listOf("I") && method.returnType == "Ljava/lang/String;") &&
+                    loadsString(method, PENDING_READ) &&
+                    owner.methods.any { helper -> loadsString(helper, PENDING_PREFIX) }
+            }
+        }.singleOrNull()
+            ?: throw PatchException("$PATCH: expected 1 PendingReelSeenStateStore, found 0")
         val storeType = storeReader.definingClass
         val storeClass = mutableClassDefBy(storeType)
 

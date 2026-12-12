@@ -1,15 +1,9 @@
 package app.morphe.util
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.patcher.util.smali.ExternalLabel
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
@@ -23,16 +17,6 @@ import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import java.util.concurrent.ConcurrentHashMap
 
 private val POOL_CACHE = ConcurrentHashMap<String, Map<Int, String>>()
-
-internal fun MutableMethod.addInstructionsAtControlFlowLabel(
-    insertIndex: Int,
-    instructions: String,
-    vararg externalLabels: ExternalLabel,
-) {
-    addInstruction(insertIndex + 1, getInstruction(insertIndex))
-    addInstructionsWithLabels(insertIndex + 1, instructions, *externalLabels)
-    removeInstruction(insertIndex)
-}
 
 internal fun Method.requireLocals(patch: String, needed: Int) {
     val impl = implementation ?: throw PatchException("$patch: $definingClass->$name has no implementation")
@@ -50,14 +34,31 @@ internal fun Method.loadsConstStringContaining(needle: String): Boolean {
     }
 }
 
-internal fun BytecodePatchContext.classesLoadingString(value: String): List<ClassDef> {
-    val result = mutableListOf<ClassDef>()
-    classDefForEach { classDef ->
-        if (classDef.methods.any { loadsString(it, value) }) {
-            result.add(classDef)
-        }
+internal fun Method.parameterRegisterNumber(parameterIndex: Int): Int {
+    val impl = implementation ?: throw PatchException("$definingClass->$name has no implementation")
+    val firstParam = impl.registerCount - parameterTypes.size - (if (AccessFlags.STATIC.isSet(accessFlags)) 0 else 1)
+    var offset = 0
+    for (i in 0 until parameterIndex) {
+        val t = parameterTypes[i].toString()
+        offset += if (t == "J" || t == "D") 2 else 1
     }
-    return result
+    return firstParam + offset + (if (AccessFlags.STATIC.isSet(accessFlags)) 0 else 1)
+}
+
+internal fun BytecodePatchContext.pandoGetter(patch: String, type: String, field: String, returns: String): Method {
+    val key = field.hashCode()
+    val getters = classDefBy(type).methods.filter { method ->
+        method.parameterTypes.isEmpty() && method.returnType == returns &&
+            !AccessFlags.STATIC.isSet(method.accessFlags) &&
+            method.implementation?.instructions?.any {
+                (it.opcode == Opcode.CONST || it.opcode == Opcode.CONST_16 ||
+                    it.opcode == Opcode.CONST_HIGH16 || it.opcode == Opcode.CONST_4) &&
+                    (it as NarrowLiteralInstruction).narrowLiteral == key
+            } == true
+    }
+    return getters.singleOrNull() ?: throw PatchException(
+        "$patch: expected 1 getter on $type returning $returns for $field, found ${getters.size}",
+    )
 }
 
 private fun BytecodePatchContext.poolMap(pool: MethodReference): Map<Int, String> {

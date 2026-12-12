@@ -8,10 +8,10 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.instagram.misc.extension.EXTENSION_PACKAGE
+import app.morphe.patches.instagram.misc.extension.classesLoadingString
 import app.morphe.patches.instagram.misc.extension.instagramExtensionPatch
 import app.morphe.patches.instagram.misc.settings.customizationSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.util.classesLoadingString
 import app.morphe.util.loadsString
 import app.morphe.util.requireLocals
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -111,8 +111,10 @@ val keepStoriesPlayingOnZoomPatch = bytecodePatch(
         )
         mutableResume.addInstructions(0, "invoke-static { }, $ZOOM_RESUMED")
 
-        val mutablePinch = mutableClassDefBy(pinchMethod.definingClass).methods.single {
-            it.name == pinchMethod.name && it.returnType == pinchMethod.returnType && it.parameterTypes.isEmpty()
+        val pinchType: String = pinchMethod.definingClass
+        val mutablePinchClass = mutableClassDefBy(pinchType)
+        val mutablePinch = mutablePinchClass.methods.single {
+            it.name == pinchMethod.name && it.returnType == "V" && it.parameterTypes.isEmpty()
         }
         mutablePinch.requireLocals(PATCH, 2)
         val resumeInvoke = if (AccessFlags.STATIC.isSet(resume.accessFlags)) "invoke-static" else "invoke-virtual"
