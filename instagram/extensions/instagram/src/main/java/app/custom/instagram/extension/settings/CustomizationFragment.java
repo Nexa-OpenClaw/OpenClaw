@@ -249,11 +249,17 @@ public final class CustomizationFragment extends DialogFragment {
 
         Switch toggle = new Switch(context);
         toggle.setChecked(ExtensionContext.getBoolean(key, defaultValue));
-        toggle.setThumbTintList(ColorStateList.valueOf(theme.dark ? Color.BLACK : Color.WHITE));
-        toggle.setTrackTintList(new ColorStateList(
-                new int[][]{{android.R.attr.state_checked}, {}},
-                new int[]{theme.title, theme.dark ? 0xFF6F7680 : 0xFF838993}
-        ));
+        toggle.setThumbDrawable(InstagramTheme.instagramThumb(context));
+        toggle.setTrackDrawable(InstagramTheme.instagramTrack(context));
+        toggle.setSwitchMinWidth(InstagramTheme.dp(context, InstagramTheme.INSTAGRAM_TRACK_WIDTH_DP));
+        toggle.setSplitTrack(false);
+        int onThumb = theme.dark ? 0xFF0C1014 : Color.WHITE;
+        int offThumb = Color.WHITE;
+        int onTrack = theme.title;
+        int offTrack = theme.dark ? 0xFF6F7680 : 0xFF838993;
+        int[][] states = {{android.R.attr.state_checked}, {}};
+        toggle.setThumbTintList(new ColorStateList(states, new int[]{onThumb, offThumb}));
+        toggle.setTrackTintList(new ColorStateList(states, new int[]{onTrack, offTrack}));
         toggle.setOnCheckedChangeListener((btn, isChecked) ->
                 ExtensionContext.setBoolean(context, key, isChecked));
         row.setOnClickListener(v -> toggle.toggle());

@@ -5,13 +5,17 @@ import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.content.res.TypedArray;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.PixelFormat;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.util.TypedValue;
+import android.view.Gravity;
 
 /**
  * Instagram Prism light/dark theme colors and native monochrome vector drawables.
@@ -54,6 +58,39 @@ final class InstagramTheme {
     static int dp(Context context, int value) {
         return Math.round(TypedValue.applyDimension(
                 TypedValue.COMPLEX_UNIT_DIP, value, context.getResources().getDisplayMetrics()));
+    }
+
+    static final int INSTAGRAM_TRACK_WIDTH_DP = 52;
+    private static final int INSTAGRAM_TRACK_HEIGHT_DP = 32;
+    private static final int INSTAGRAM_HANDLE_DP = 24;
+    private static final int INSTAGRAM_HANDLE_SIDE_DP = 2;
+
+    /** Instagram's exact 24dp round switch handle. */
+    static Drawable instagramThumb(Context context) {
+        GradientDrawable handle = new GradientDrawable();
+        handle.setShape(GradientDrawable.OVAL);
+        handle.setColor(Color.WHITE);
+        LayerDrawable thumb = new LayerDrawable(new Drawable[]{handle});
+        int size = dp(context, INSTAGRAM_HANDLE_DP);
+        thumb.setLayerSize(0, size, size);
+        thumb.setLayerGravity(0, Gravity.CENTER);
+        int side = dp(context, INSTAGRAM_HANDLE_SIDE_DP);
+        thumb.setPadding(side, 0, side, 0);
+        return thumb;
+    }
+
+    /** Instagram's exact 52x32dp pill switch track. */
+    static Drawable instagramTrack(Context context) {
+        GradientDrawable pill = new GradientDrawable();
+        pill.setCornerRadius(dp(context, INSTAGRAM_TRACK_HEIGHT_DP / 2));
+        int width = dp(context, INSTAGRAM_TRACK_WIDTH_DP);
+        pill.setSize(width, dp(context, INSTAGRAM_TRACK_HEIGHT_DP));
+        pill.setColor(Color.WHITE);
+        LayerDrawable track = new LayerDrawable(new Drawable[]{pill});
+        int slid = dp(context, INSTAGRAM_HANDLE_DP) - 2 * dp(context, INSTAGRAM_HANDLE_SIDE_DP);
+        int side = (width - 2 * slid) / 2;
+        track.setPadding(side, 0, side, 0);
+        return track;
     }
 
     private static int themeColor(Context context, int attr, int fallback) {
