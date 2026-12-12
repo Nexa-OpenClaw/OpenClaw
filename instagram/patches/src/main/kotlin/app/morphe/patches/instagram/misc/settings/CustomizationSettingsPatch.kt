@@ -9,6 +9,7 @@ import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patches.instagram.misc.extension.EXTENSION_PACKAGE
 import app.morphe.patches.instagram.misc.extension.instagramExtensionPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.util.loadsString
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
@@ -28,21 +29,13 @@ private fun Method.isCreateView() = name == "onCreateView" &&
     implementation != null &&
     parameterTypes.joinToString("") == CREATE_VIEW_PARAMETERS
 
-private fun Method.loadsStringLiteral(value: String): Boolean {
-    val impl = implementation ?: return false
-    return impl.instructions.any { inst ->
-        val ref = (inst as? ReferenceInstruction)?.reference as? StringReference
-        ref?.string == value
-    }
-}
-
 private fun BytecodePatchContext.settingsScreenType(): String {
     val makers = mutableListOf<Method>()
     classDefForEach { classDef ->
         for (method in classDef.methods) {
             if (method.implementation?.instructions?.any { it.opcode == Opcode.NEW_INSTANCE } == true &&
-                method.loadsStringLiteral(NEW_SETTINGS_SESSION) &&
-                method.loadsStringLiteral(SCREEN_ID)
+                loadsString(method, NEW_SETTINGS_SESSION) &&
+                loadsString(method, SCREEN_ID)
             ) {
                 makers.add(method)
             }
