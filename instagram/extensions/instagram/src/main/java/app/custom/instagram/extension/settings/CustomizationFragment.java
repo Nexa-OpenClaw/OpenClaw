@@ -7,6 +7,7 @@ import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -21,11 +22,14 @@ import android.widget.TextView;
 
 /**
  * Native Instagram-styled Customization settings screen.
- * Feature toggles added here follow Instagram's flat Prism light/dark settings layout.
+ * Organized into accordion tree sections; opening one automatically collapses the previous one.
  */
 @SuppressWarnings("deprecation")
 public final class CustomizationFragment extends DialogFragment {
     private static final String TAG = "instagram_customization_dialog";
+
+    private LinearLayout activeChildren;
+    private ImageView activeArrow;
 
     public static void show(Activity activity) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
@@ -49,6 +53,7 @@ public final class CustomizationFragment extends DialogFragment {
 
     private View buildContent(Context context) {
         InstagramTheme theme = InstagramTheme.of(context);
+        float stroke = InstagramTheme.dp(context, 2);
 
         LinearLayout root = new LinearLayout(context);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -71,58 +76,185 @@ public final class CustomizationFragment extends DialogFragment {
         root.addView(scroll, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
-        addSectionHeader(list, theme, "Ads");
-        addSwitchRow(list, theme,
-                "block_ads",
-                true,
-                "Block Ads",
-                "Hide ads in feed, posts, reels, stories, and comments.");
-        addSwitchRow(list, theme,
-                "hide_threads",
-                true,
-                "Hide Threads",
-                "Remove Threads promo cards from your feed.");
+        addTree(list, theme, new InstagramTheme.AdsBlockIcon(theme.title, stroke), "Ads & Feed", children -> {
+            addSwitchRow(children, theme,
+                    "block_ads",
+                    true,
+                    "Block Ads",
+                    "Hide ads in feed, posts, reels, stories, and comments.");
+            addSwitchRow(children, theme,
+                    "hide_threads",
+                    true,
+                    "Hide Threads",
+                    "Remove Threads promo cards from your feed.");
+        });
 
-        addSectionHeader(list, theme, "Privacy");
-        addSwitchRow(list, theme,
-                "ghost_mode_stories",
-                false,
-                "Ghost Mode",
-                "Watch stories anonymously without appearing in the viewer list.");
-        addSwitchRow(list, theme,
-                "sanitize_links",
-                true,
-                "Sanitize Sharing Links",
-                "Strip ?igsh= and other tracking parameters when copying or sharing links.");
-        addSwitchRow(list, theme,
-                "external_browser",
-                true,
-                "Open Links in External Browser",
-                "Open web links in your default browser instead of Instagram's in-app browser.");
+        addTree(list, theme, new InstagramTheme.PrivacyIcon(theme.title, stroke), "Privacy", children -> {
+            addSwitchRow(children, theme,
+                    "ghost_mode_stories",
+                    false,
+                    "Ghost Mode",
+                    "Watch stories anonymously without appearing in the viewer list.");
+            addSwitchRow(children, theme,
+                    "sanitize_links",
+                    true,
+                    "Sanitize Sharing Links",
+                    "Strip ?igsh= and other tracking parameters when copying or sharing links.");
+            addSwitchRow(children, theme,
+                    "external_browser",
+                    true,
+                    "Open Links in External Browser",
+                    "Open web links in your default browser instead of Instagram's in-app browser.");
+        });
 
-        addSectionHeader(list, theme, "Playback & Stories");
-        addSwitchRow(list, theme,
-                "keep_screen_on",
-                true,
-                "Keep Screen On While Playing Video",
-                "Prevent screen timeout during reels and videos.");
-        addSwitchRow(list, theme,
-                "keep_story_playing_zoom",
-                true,
-                "Keep Stories Playing on Zoom",
-                "Keep stories playing while you pinch-to-zoom on them.");
+        addTree(list, theme, new InstagramTheme.PlayCircleIcon(theme.title, stroke), "Playback & Stories", children -> {
+            addSwitchRow(children, theme,
+                    "keep_screen_on",
+                    true,
+                    "Keep Screen On While Playing Video",
+                    "Prevent screen timeout during reels and videos.");
+            addSwitchRow(children, theme,
+                    "keep_story_playing_zoom",
+                    true,
+                    "Keep Stories Playing on Zoom",
+                    "Keep stories playing while you pinch-to-zoom on them.");
+        });
 
-        addSectionHeader(list, theme, "Fixes");
-        addSwitchRow(list, theme,
-                "remove_build_expired",
-                true,
-                "Remove Build Expired Popup",
-                "Stop Instagram's \"Update Instagram\" lockout popup.");
+        addTree(list, theme, new InstagramTheme.DownloadIcon(theme.title, stroke), "Download", children -> {
+            addSwitchRow(children, theme,
+                    "download_reels",
+                    true,
+                    "Download Reels",
+                    "Download any reel without watermark from its menu.");
+            addSwitchRow(children, theme,
+                    "download_posts",
+                    true,
+                    "Download Posts",
+                    "Download photos, carousels, and videos from feed posts.");
+            addSwitchRow(children, theme,
+                    "download_stories",
+                    true,
+                    "Download Stories",
+                    "Download photos and videos from anyone's story.");
+            addSwitchRow(children, theme,
+                    "download_voice",
+                    true,
+                    "Download Voice Messages",
+                    "Save voice messages from chats.");
+            addSwitchRow(children, theme,
+                    "download_chat_media",
+                    true,
+                    "Save Chat Photos & Videos",
+                    "Save photos and videos sent in DMs.");
+            addSwitchRow(children, theme,
+                    "download_profile_pic",
+                    true,
+                    "Save Profile Picture",
+                    "Save full-size profile pictures.");
+        });
 
-        addExpandableDownloadTree(list, theme);
-        addExpandableCommentsTree(list, theme);
+        addTree(list, theme, new InstagramTheme.CommentIcon(theme.title, stroke), "Comments", children -> {
+            addSwitchRow(children, theme,
+                    "copy_comment",
+                    true,
+                    "Copy Comment",
+                    "Copy full comment text in one tap when holding a comment.");
+            addSwitchRow(children, theme,
+                    "download_comments",
+                    true,
+                    "Save Comment Photo",
+                    "Save photos from comments.");
+        });
+
+        addTree(list, theme, new InstagramTheme.TuneIcon(theme.title, stroke), "Fixes", children -> {
+            addSwitchRow(children, theme,
+                    "remove_build_expired",
+                    true,
+                    "Remove Build Expired Popup",
+                    "Stop Instagram's \"Update Instagram\" lockout popup.");
+        });
 
         return root;
+    }
+
+    private interface TreeBuilder {
+        void populate(LinearLayout children);
+    }
+
+    private void addTree(
+            LinearLayout parent,
+            InstagramTheme theme,
+            Drawable iconDrawable,
+            String label,
+            TreeBuilder builder
+    ) {
+        Context context = parent.getContext();
+
+        LinearLayout header = new LinearLayout(context);
+        header.setOrientation(LinearLayout.HORIZONTAL);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        header.setMinimumHeight(InstagramTheme.dp(context, 56));
+        header.setPaddingRelative(
+                InstagramTheme.dp(context, 16),
+                InstagramTheme.dp(context, 10),
+                InstagramTheme.dp(context, 16),
+                InstagramTheme.dp(context, 10)
+        );
+        header.setBackground(InstagramTheme.rowRipple(theme));
+        header.setClickable(true);
+        header.setFocusable(true);
+
+        ImageView icon = new ImageView(context);
+        int iconSize = InstagramTheme.dp(context, 24);
+        icon.setImageDrawable(iconDrawable);
+        icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(iconSize, iconSize);
+        iconParams.setMarginEnd(InstagramTheme.dp(context, 16));
+        header.addView(icon, iconParams);
+
+        TextView title = new TextView(context);
+        title.setText(label);
+        title.setTextColor(theme.title);
+        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+        header.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        ImageView arrow = new ImageView(context);
+        arrow.setImageDrawable(new InstagramTheme.Chevron(theme.summary, InstagramTheme.dp(context, 2)));
+        arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        header.addView(arrow, new LinearLayout.LayoutParams(
+                InstagramTheme.dp(context, 16), InstagramTheme.dp(context, 24)));
+
+        LinearLayout children = new LinearLayout(context);
+        children.setOrientation(LinearLayout.VERTICAL);
+        children.setPaddingRelative(InstagramTheme.dp(context, 24), 0, 0, 0);
+        children.setVisibility(View.GONE);
+        builder.populate(children);
+
+        header.setOnClickListener(v -> {
+            boolean wasOpen = children.getVisibility() == View.VISIBLE;
+            if (activeChildren != null && activeChildren != children) {
+                activeChildren.setVisibility(View.GONE);
+                if (activeArrow != null) {
+                    activeArrow.setRotation(0f);
+                }
+            }
+            if (wasOpen) {
+                children.setVisibility(View.GONE);
+                arrow.setRotation(0f);
+                activeChildren = null;
+                activeArrow = null;
+            } else {
+                children.setVisibility(View.VISIBLE);
+                arrow.setRotation(90f);
+                activeChildren = children;
+                activeArrow = arrow;
+            }
+        });
+
+        parent.addView(header, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        parent.addView(children, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
     private View headerBar(Context context, InstagramTheme theme) {
@@ -151,54 +283,6 @@ public final class CustomizationFragment extends DialogFragment {
         bar.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         return bar;
-    }
-
-    private static void addSectionHeader(LinearLayout parent, InstagramTheme theme, String label) {
-        TextView heading = new TextView(parent.getContext());
-        heading.setText(label);
-        heading.setTextColor(theme.summary);
-        heading.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-        heading.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        heading.setPaddingRelative(
-                InstagramTheme.dp(parent.getContext(), 16),
-                InstagramTheme.dp(parent.getContext(), 16),
-                InstagramTheme.dp(parent.getContext(), 16),
-                InstagramTheme.dp(parent.getContext(), 6)
-        );
-        parent.addView(heading, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-    }
-
-    private static void addInfoRow(LinearLayout parent, InstagramTheme theme, String titleText, String summaryText) {
-        Context context = parent.getContext();
-        LinearLayout row = new LinearLayout(context);
-        row.setOrientation(LinearLayout.VERTICAL);
-        row.setPaddingRelative(
-                InstagramTheme.dp(context, 16),
-                InstagramTheme.dp(context, 12),
-                InstagramTheme.dp(context, 16),
-                InstagramTheme.dp(context, 12)
-        );
-
-        TextView title = new TextView(context);
-        title.setText(titleText);
-        title.setTextColor(theme.title);
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-        row.addView(title);
-
-        if (summaryText != null && !summaryText.isEmpty()) {
-            TextView summary = new TextView(context);
-            summary.setText(summaryText);
-            summary.setTextColor(theme.summary);
-            summary.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-            LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            sp.topMargin = InstagramTheme.dp(context, 2);
-            row.addView(summary, sp);
-        }
-
-        parent.addView(row, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
     @SuppressWarnings("unused")
@@ -266,156 +350,6 @@ public final class CustomizationFragment extends DialogFragment {
 
         row.addView(toggle);
         parent.addView(row, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-    }
-
-    private static void addExpandableDownloadTree(LinearLayout parent, InstagramTheme theme) {
-        Context context = parent.getContext();
-
-        LinearLayout header = new LinearLayout(context);
-        header.setOrientation(LinearLayout.HORIZONTAL);
-        header.setGravity(Gravity.CENTER_VERTICAL);
-        header.setMinimumHeight(InstagramTheme.dp(context, 56));
-        header.setPaddingRelative(
-                InstagramTheme.dp(context, 16),
-                InstagramTheme.dp(context, 10),
-                InstagramTheme.dp(context, 16),
-                InstagramTheme.dp(context, 10)
-        );
-        header.setBackground(InstagramTheme.rowRipple(theme));
-        header.setClickable(true);
-        header.setFocusable(true);
-
-        ImageView icon = new ImageView(context);
-        int iconSize = InstagramTheme.dp(context, 24);
-        icon.setImageDrawable(new InstagramTheme.DownloadIcon(theme.title, InstagramTheme.dp(context, 2)));
-        icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(iconSize, iconSize);
-        iconParams.setMarginEnd(InstagramTheme.dp(context, 16));
-        header.addView(icon, iconParams);
-
-        TextView title = new TextView(context);
-        title.setText("Download");
-        title.setTextColor(theme.title);
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-        header.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-        ImageView arrow = new ImageView(context);
-        arrow.setImageDrawable(new InstagramTheme.Chevron(theme.summary, InstagramTheme.dp(context, 2)));
-        arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        header.addView(arrow, new LinearLayout.LayoutParams(
-                InstagramTheme.dp(context, 16), InstagramTheme.dp(context, 24)));
-
-        LinearLayout children = new LinearLayout(context);
-        children.setOrientation(LinearLayout.VERTICAL);
-        children.setPaddingRelative(InstagramTheme.dp(context, 24), 0, 0, 0);
-        children.setVisibility(View.GONE);
-
-        addSwitchRow(children, theme,
-                "download_reels",
-                true,
-                "Download Reels",
-                "Download any reel without watermark from its menu.");
-        addSwitchRow(children, theme,
-                "download_posts",
-                true,
-                "Download Posts",
-                "Download photos, carousels, and videos from feed posts.");
-        addSwitchRow(children, theme,
-                "download_stories",
-                true,
-                "Download Stories",
-                "Download photos and videos from anyone's story.");
-        addSwitchRow(children, theme,
-                "download_voice",
-                true,
-                "Download Voice Messages",
-                "Save voice messages from chats.");
-        addSwitchRow(children, theme,
-                "download_chat_media",
-                true,
-                "Save Chat Photos & Videos",
-                "Save photos and videos sent in DMs.");
-        addSwitchRow(children, theme,
-                "download_profile_pic",
-                true,
-                "Save Profile Picture",
-                "Save full-size profile pictures.");
-
-        header.setOnClickListener(v -> {
-            boolean expanded = children.getVisibility() == View.VISIBLE;
-            children.setVisibility(expanded ? View.GONE : View.VISIBLE);
-            arrow.setRotation(expanded ? 0f : 90f);
-        });
-
-        parent.addView(header, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        parent.addView(children, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-    }
-
-    private static void addExpandableCommentsTree(LinearLayout parent, InstagramTheme theme) {
-        Context context = parent.getContext();
-
-        LinearLayout header = new LinearLayout(context);
-        header.setOrientation(LinearLayout.HORIZONTAL);
-        header.setGravity(Gravity.CENTER_VERTICAL);
-        header.setMinimumHeight(InstagramTheme.dp(context, 56));
-        header.setPaddingRelative(
-                InstagramTheme.dp(context, 16),
-                InstagramTheme.dp(context, 10),
-                InstagramTheme.dp(context, 16),
-                InstagramTheme.dp(context, 10)
-        );
-        header.setBackground(InstagramTheme.rowRipple(theme));
-        header.setClickable(true);
-        header.setFocusable(true);
-
-        ImageView icon = new ImageView(context);
-        int iconSize = InstagramTheme.dp(context, 24);
-        icon.setImageDrawable(new InstagramTheme.CommentIcon(theme.title, InstagramTheme.dp(context, 2)));
-        icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(iconSize, iconSize);
-        iconParams.setMarginEnd(InstagramTheme.dp(context, 16));
-        header.addView(icon, iconParams);
-
-        TextView title = new TextView(context);
-        title.setText("Comments");
-        title.setTextColor(theme.title);
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-        header.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-        ImageView arrow = new ImageView(context);
-        arrow.setImageDrawable(new InstagramTheme.Chevron(theme.summary, InstagramTheme.dp(context, 2)));
-        arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        header.addView(arrow, new LinearLayout.LayoutParams(
-                InstagramTheme.dp(context, 16), InstagramTheme.dp(context, 24)));
-
-        LinearLayout children = new LinearLayout(context);
-        children.setOrientation(LinearLayout.VERTICAL);
-        children.setPaddingRelative(InstagramTheme.dp(context, 24), 0, 0, 0);
-        children.setVisibility(View.GONE);
-
-        addSwitchRow(children, theme,
-                "copy_comment",
-                true,
-                "Copy Comment",
-                "Copy full comment text in one tap when holding a comment.");
-        addSwitchRow(children, theme,
-                "download_comments",
-                true,
-                "Save Comment Photo",
-                "Save photos, GIFs, and stickers from comments.");
-
-        header.setOnClickListener(v -> {
-            boolean expanded = children.getVisibility() == View.VISIBLE;
-            children.setVisibility(expanded ? View.GONE : View.VISIBLE);
-            arrow.setRotation(expanded ? 0f : 90f);
-        });
-
-        parent.addView(header, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        parent.addView(children, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 }

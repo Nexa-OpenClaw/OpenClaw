@@ -1,5 +1,6 @@
 package app.custom.instagram.extension.download;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -23,6 +24,20 @@ public final class InstagramMedia {
 
     public static Object owner(Object media) { return null; }
     public static String username(Object user) { return null; }
+    public static List<?> carouselMedia(Object media) { return null; }
+    public static Object feedMenuMedia(Object menu) { return null; }
+    public static Object feedMenuItemState(Object menu) { return null; }
+    public static int carouselIndex(Object state) { return 0; }
+    public static void addDownloadRow(Object menu, ArrayList<?> rows) { }
+
+    public static Object storyMedia(Object menu) { return null; }
+    public static Object storyItemMedia(Object item) { return null; }
+
+    public static Object profilePicture(Object user) { return null; }
+    public static Object fullSizeProfilePicture(Object user) { return null; }
+    public static String profilePictureUrl(Object info) { return null; }
+    public static int profilePictureWidth(Object info) { return 0; }
+    public static int profilePictureHeight(Object info) { return 0; }
 
     public static String bestVideoUrl(Object media) {
         if (media == null) return null;
@@ -70,5 +85,15 @@ public final class InstagramMedia {
         if (media == null) return null;
         Object user = owner(media);
         return user != null ? username(user) : null;
+    }
+
+    public static String bestProfilePictureUrl(Object user) {
+        if (user == null) return null;
+        Object full = fullSizeProfilePicture(user);
+        String fullUrl = full != null ? profilePictureUrl(full) : null;
+        if (fullUrl != null && !fullUrl.isEmpty()) return fullUrl;
+        Object shown = profilePicture(user);
+        String shownUrl = shown != null ? candidateUrl(shown) : null;
+        return (shownUrl != null && !shownUrl.isEmpty()) ? shownUrl : null;
     }
 }

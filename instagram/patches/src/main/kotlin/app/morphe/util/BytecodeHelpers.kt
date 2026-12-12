@@ -1,10 +1,14 @@
 package app.morphe.util
 
+import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
+import com.android.tools.smali.dexlib2.iface.value.StringEncodedValue
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
@@ -159,3 +163,66 @@ internal fun BytecodePatchContext.stringLoadedAt(code: List<Instruction>, at: In
     }
     return pooledString(pool, number.narrowLiteral)
 }
+
+internal fun Method.localRegisterCount(): Int {
+    val impl = implementation ?: return 0
+    val paramWords = parameterTypes.sumOf { if (it.toString() == "J" || it.toString() == "D") 2 else 1 } +
+        if (AccessFlags.STATIC.isSet(accessFlags)) 0 else 1
+    return impl.registerCount - paramWords
+}
+
+internal fun Method.parameterRegister(parameterIndex: Int): String =
+    "p${parameterRegisterNumber(parameterIndex) - localRegisterCount()}"
+
+internal fun Method.jumpTargets(): Set<Int> {
+    val code = readOnly().implementation?.instructions?.toList().orEmpty()
+    if (code.isEmpty()) return emptySet()
+    val address = IntArray(code.size + 1)
+    code.forEachIndexed { index, ins -> address[index + 1] = address[index] + ins.codeUnits }
+    val targets = HashSet<Int>()
+    code.forEachIndexed { index, ins ->
+        if (ins is OffsetInstruction && (ins.opcode.name.startsWith("if-") || ins.opcode.name.startsWith("goto"))) {
+            val target = address.indexOf(address[index] + ins.codeOffset)
+            if (target >= 0) targets += target
+        }
+    }
+    return targets
+}
+
+internal fun Method.freeLocalsAt(
+    patch: String,
+    index: Int,
+    count: Int,
+    except: Collection<Int> = emptyList(),
+): List<Int> {
+    val live = RegisterLiveness.of(this).liveInto(index)
+    val found = (0..15).filter { it !in live && it !in except }.take(count)
+    if (found.size < count) {
+        throw PatchException("$patch: $definingClass->$name needs $count free 4-bit locals at $index")
+    }
+    return found
+}
+
+internal fun BytecodePatchContext.uniqueMethod(
+    patch: String,
+    what: String,
+    fingerprint: Fingerprint,
+): MutableMethod {
+    val matches = mutableListOf<MutableMethod>()
+    classDefForEach { classDef ->
+        for (method in classDef.methods) {
+            if (fingerprint.matchOrNull(method, classDef) != null) {
+                matches += mutableClassDefBy(classDef.type).methods.single {
+                    it.name == method.name && it.returnType == method.returnType &&
+                        it.parameterTypes.map(Any::toString) == method.parameterTypes.map(Any::toString)
+                }
+            }
+        }
+    }
+    return matches.singleOrNull()
+        ?: throw PatchException("$patch: expected one $what, found ${matches.size}")
+}
+
+internal fun ClassDef.originalName(): String? =
+    fields.firstOrNull { it.name == "__redex_internal_original_name" && AccessFlags.STATIC.isSet(it.accessFlags) }
+        ?.let { (it.initialValue as? StringEncodedValue)?.value }

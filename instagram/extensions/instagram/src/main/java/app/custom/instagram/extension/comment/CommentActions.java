@@ -12,6 +12,7 @@ public final class CommentActions {
     }
 
     public static List<?> rows(List<?> rows, Object comment, Context context) {
-        return CommentCopy.rows(rows, comment, context);
+        List<?> updated = CommentCopy.rows(rows, comment, context);
+        return CommentPhoto.rows(updated, comment, context);
     }
 }

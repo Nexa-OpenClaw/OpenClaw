@@ -320,4 +320,101 @@ final class InstagramTheme {
             return PixelFormat.TRANSLUCENT;
         }
     }
+
+    /** Monochrome 24dp circle-slash icon for Ads & Feed. */
+    static final class AdsBlockIcon extends Drawable {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+        AdsBlockIcon(int color, float strokeWidth) {
+            paint.setColor(color);
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(strokeWidth);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            float w = getBounds().width();
+            float h = getBounds().height();
+            float cx = w * 0.5f;
+            float cy = h * 0.5f;
+            float r = Math.min(w, h) * 0.34f;
+            canvas.drawCircle(cx, cy, r, paint);
+            float d = r * 0.707f;
+            canvas.drawLine(cx - d, cy - d, cx + d, cy + d, paint);
+        }
+
+        @Override public void setAlpha(int alpha) { paint.setAlpha(alpha); }
+        @Override public void setColorFilter(ColorFilter cf) { paint.setColorFilter(cf); }
+        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
+    }
+
+    /** Monochrome 24dp padlock icon for Privacy. */
+    static final class PrivacyIcon extends Drawable {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+        PrivacyIcon(int color, float strokeWidth) {
+            paint.setColor(color);
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(strokeWidth);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeJoin(Paint.Join.ROUND);
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            float w = getBounds().width();
+            float h = getBounds().height();
+            float bodyL = w * 0.24f;
+            float bodyR = w * 0.76f;
+            float bodyT = h * 0.46f;
+            float bodyB = h * 0.84f;
+            float rad = w * 0.08f;
+            canvas.drawRoundRect(bodyL, bodyT, bodyR, bodyB, rad, rad, paint);
+            float shackleL = w * 0.34f;
+            float shackleR = w * 0.66f;
+            float shackleT = h * 0.18f;
+            canvas.drawArc(shackleL, shackleT, shackleR, bodyT + (bodyT - shackleT) * 0.5f, 180f, 180f, false, paint);
+            canvas.drawLine(shackleL, (shackleT + bodyT) * 0.5f, shackleL, bodyT, paint);
+            canvas.drawLine(shackleR, (shackleT + bodyT) * 0.5f, shackleR, bodyT, paint);
+        }
+
+        @Override public void setAlpha(int alpha) { paint.setAlpha(alpha); }
+        @Override public void setColorFilter(ColorFilter cf) { paint.setColorFilter(cf); }
+        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
+    }
+
+    /** Monochrome 24dp play-circle icon for Playback & Stories. */
+    static final class PlayCircleIcon extends Drawable {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+        PlayCircleIcon(int color, float strokeWidth) {
+            paint.setColor(color);
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(strokeWidth);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeJoin(Paint.Join.ROUND);
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            float w = getBounds().width();
+            float h = getBounds().height();
+            float cx = w * 0.5f;
+            float cy = h * 0.5f;
+            float r = Math.min(w, h) * 0.34f;
+            canvas.drawCircle(cx, cy, r, paint);
+            float left = w * 0.42f;
+            float right = w * 0.66f;
+            float top = h * 0.36f;
+            float bottom = h * 0.64f;
+            canvas.drawLine(left, top, right, cy, paint);
+            canvas.drawLine(right, cy, left, bottom, paint);
+            canvas.drawLine(left, bottom, left, top, paint);
+        }
+
+        @Override public void setAlpha(int alpha) { paint.setAlpha(alpha); }
+        @Override public void setColorFilter(ColorFilter cf) { paint.setColorFilter(cf); }
+        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
+    }
 }

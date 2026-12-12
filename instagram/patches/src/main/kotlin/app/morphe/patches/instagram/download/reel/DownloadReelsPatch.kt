@@ -10,6 +10,8 @@ import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.smali.ExternalLabel
+import app.morphe.patches.instagram.download.imageBridges
+import app.morphe.patches.instagram.download.mediaBridges
 import app.morphe.patches.instagram.misc.extension.EXTENSION_PACKAGE
 import app.morphe.patches.instagram.misc.extension.classesAccessing
 import app.morphe.patches.instagram.misc.extension.classesLoadingString
@@ -71,8 +73,11 @@ val downloadReelsPatch = bytecodePatch(
     compatibleWith(*AppCompatibilities.instagram())
 
     execute {
-        writeMediaBridges()
+        val writeMedia = mediaBridges(PATCH)
+        val writeImages = imageBridges(PATCH)
         offerDownloadOnEveryReel()
+        writeMedia()
+        writeImages()
     }
 }
 
