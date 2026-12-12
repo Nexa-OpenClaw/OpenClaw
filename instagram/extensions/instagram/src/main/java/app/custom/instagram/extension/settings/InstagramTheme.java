@@ -193,4 +193,52 @@ final class InstagramTheme {
             return PixelFormat.TRANSLUCENT;
         }
     }
+
+    /** Monochrome 24dp download icon (down arrow into tray) matching Instagram's outline icons. */
+    static final class DownloadIcon extends Drawable {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+        DownloadIcon(int color, float strokeWidth) {
+            paint.setColor(color);
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(strokeWidth);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeJoin(Paint.Join.ROUND);
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            float w = getBounds().width();
+            float h = getBounds().height();
+            float cx = w * 0.5f;
+            float top = h * 0.18f;
+            float tip = h * 0.64f;
+            float head = w * 0.18f;
+            canvas.drawLine(cx, top, cx, tip, paint);
+            canvas.drawLine(cx, tip, cx - head, tip - head, paint);
+            canvas.drawLine(cx, tip, cx + head, tip - head, paint);
+            float trayLeft = w * 0.2f;
+            float trayRight = w * 0.8f;
+            float trayTop = h * 0.72f;
+            float trayBottom = h * 0.84f;
+            canvas.drawLine(trayLeft, trayTop, trayLeft, trayBottom, paint);
+            canvas.drawLine(trayLeft, trayBottom, trayRight, trayBottom, paint);
+            canvas.drawLine(trayRight, trayBottom, trayRight, trayTop, paint);
+        }
+
+        @Override
+        public void setAlpha(int alpha) {
+            paint.setAlpha(alpha);
+        }
+
+        @Override
+        public void setColorFilter(ColorFilter colorFilter) {
+            paint.setColorFilter(colorFilter);
+        }
+
+        @Override
+        public int getOpacity() {
+            return PixelFormat.TRANSLUCENT;
+        }
+    }
 }

@@ -20,6 +20,9 @@ import com.android.tools.smali.dexlib2.iface.instruction.SwitchPayload
 import com.android.tools.smali.dexlib2.iface.instruction.formats.Instruction35c
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
+import java.util.concurrent.ConcurrentHashMap
+
+private val POOL_CACHE = ConcurrentHashMap<String, Map<Int, String>>()
 
 internal fun MutableMethod.addInstructionsAtControlFlowLabel(
     insertIndex: Int,
@@ -57,28 +60,61 @@ internal fun BytecodePatchContext.classesLoadingString(value: String): List<Clas
     return result
 }
 
-internal fun BytecodePatchContext.pooledString(pool: MethodReference, number: Int): String? {
+private fun BytecodePatchContext.poolMap(pool: MethodReference): Map<Int, String> {
+    val key = "${pool.definingClass}->${pool.name}"
+    POOL_CACHE[key]?.let { return it }
+
     val method = classDefByOrNull(pool.definingClass)?.methods?.singleOrNull {
         it.name == pool.name && it.parameterTypes.map(Any::toString) == listOf("I") && it.returnType == pool.returnType
-    } ?: return null
-    val code = method.implementation?.instructions?.toList() ?: return null
+    } ?: return emptyMap<Int, String>().also { POOL_CACHE[key] = it }
+
+    val code = method.implementation?.instructions?.toList()
+        ?: return emptyMap<Int, String>().also { POOL_CACHE[key] = it }
+
     val address = IntArray(code.size + 1)
     code.forEachIndexed { index, instruction -> address[index + 1] = address[index] + instruction.codeUnits }
-    code.indices.filter { code[it].opcode == Opcode.PACKED_SWITCH || code[it].opcode == Opcode.SPARSE_SWITCH }.forEach { sw ->
-        val payload = code.getOrNull(address.indexOf(address[sw] + (code[sw] as OffsetInstruction).codeOffset)) as? SwitchPayload
-            ?: return@forEach
-        val case = payload.switchElements.firstOrNull { it.key == number } ?: return@forEach
-        val load = code.getOrNull(address.indexOf(address[sw] + case.offset)) ?: return@forEach
-        if (load.opcode == Opcode.CONST_STRING || load.opcode == Opcode.CONST_STRING_JUMBO) {
-            return ((load as ReferenceInstruction).reference as StringReference).string
+
+    val map = HashMap<Int, String>()
+    for (sw in code.indices) {
+        val op = code[sw].opcode
+        if (op != Opcode.PACKED_SWITCH && op != Opcode.SPARSE_SWITCH) continue
+        val payloadIdx = address.indexOf(address[sw] + (code[sw] as OffsetInstruction).codeOffset)
+        val payload = code.getOrNull(payloadIdx) as? SwitchPayload ?: continue
+        for (case in payload.switchElements) {
+            val loadIdx = address.indexOf(address[sw] + case.offset)
+            val load = code.getOrNull(loadIdx) ?: continue
+            if (load.opcode == Opcode.CONST_STRING || load.opcode == Opcode.CONST_STRING_JUMBO) {
+                map[case.key] = ((load as ReferenceInstruction).reference as StringReference).string
+            }
         }
     }
-    return null
+    POOL_CACHE[key] = map
+    return map
 }
 
+internal fun BytecodePatchContext.pooledString(pool: MethodReference, number: Int): String? =
+    poolMap(pool)[number]
+
 internal fun BytecodePatchContext.loadsString(method: Method, value: String): Boolean {
-    if (value in method.strings()) return true
-    val code = method.implementation?.instructions?.toList() ?: return false
+    val instructions = method.implementation?.instructions ?: return false
+    var hasStaticStringCall = false
+    for (inst in instructions) {
+        val op = inst.opcode
+        if (op == Opcode.CONST_STRING || op == Opcode.CONST_STRING_JUMBO) {
+            if (((inst as ReferenceInstruction).reference as StringReference).string == value) {
+                return true
+            }
+        } else if (op == Opcode.INVOKE_STATIC) {
+            val ref = (inst as? ReferenceInstruction)?.reference as? MethodReference
+            if (ref != null && ref.returnType == "Ljava/lang/String;" &&
+                ref.parameterTypes.size == 1 && ref.parameterTypes[0].toString() == "I"
+            ) {
+                hasStaticStringCall = true
+            }
+        }
+    }
+    if (!hasStaticStringCall) return false
+    val code = instructions.toList()
     return poolAsks(code).any { (at, number) ->
         pooledString((code[at] as ReferenceInstruction).reference as MethodReference, number) == value
     }
@@ -88,7 +124,7 @@ internal fun poolAsks(code: List<Instruction>): List<Pair<Int, Int>> {
     val calls = code.indices.filter { at ->
         val pool = (code[at] as? ReferenceInstruction)?.reference as? MethodReference
         code[at].opcode == Opcode.INVOKE_STATIC && pool != null && pool.returnType == "Ljava/lang/String;" &&
-            pool.parameterTypes.map(Any::toString) == listOf("I")
+            pool.parameterTypes.size == 1 && pool.parameterTypes[0].toString() == "I"
     }
     if (calls.isEmpty()) return emptyList()
     fun number(load: Int, call: Int): Int? {
@@ -115,15 +151,10 @@ internal fun BytecodePatchContext.stringLoadedAt(code: List<Instruction>, at: In
     }
     val pool = (load as? ReferenceInstruction)?.reference as? MethodReference ?: return null
     val number = code.getOrNull(at - 1) as? NarrowLiteralInstruction ?: return null
-    if (load.opcode != Opcode.INVOKE_STATIC || pool.parameterTypes.map(Any::toString) != listOf("I") ||
+    if (load.opcode != Opcode.INVOKE_STATIC || pool.parameterTypes.size != 1 || pool.parameterTypes[0].toString() != "I" ||
         pool.returnType != "Ljava/lang/String;" || (number as OneRegisterInstruction).registerA != (load as Instruction35c).registerC
     ) {
         return null
     }
     return pooledString(pool, number.narrowLiteral)
 }
-
-private fun Method.strings(): Set<String> = implementation?.instructions?.mapNotNull { instruction ->
-    if (instruction.opcode != Opcode.CONST_STRING && instruction.opcode != Opcode.CONST_STRING_JUMBO) null
-    else ((instruction as ReferenceInstruction).reference as StringReference).string
-}?.toSet().orEmpty()

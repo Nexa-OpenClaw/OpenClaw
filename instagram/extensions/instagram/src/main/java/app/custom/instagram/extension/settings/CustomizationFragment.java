@@ -78,6 +78,15 @@ public final class CustomizationFragment extends DialogFragment {
                 "Block Ads",
                 "Hide ads in feed, posts, reels, stories, and comments.");
 
+        addSectionHeader(list, theme, "Privacy");
+        addSwitchRow(list, theme,
+                "ghost_mode_stories",
+                false,
+                "Ghost Mode",
+                "Watch stories anonymously without appearing in the viewer list.");
+
+        addExpandableDownloadTree(list, theme);
+
         return root;
     }
 
@@ -216,6 +225,71 @@ public final class CustomizationFragment extends DialogFragment {
 
         row.addView(toggle);
         parent.addView(row, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    private static void addExpandableDownloadTree(LinearLayout parent, InstagramTheme theme) {
+        Context context = parent.getContext();
+
+        LinearLayout header = new LinearLayout(context);
+        header.setOrientation(LinearLayout.HORIZONTAL);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        header.setMinimumHeight(InstagramTheme.dp(context, 56));
+        header.setPaddingRelative(
+                InstagramTheme.dp(context, 16),
+                InstagramTheme.dp(context, 10),
+                InstagramTheme.dp(context, 16),
+                InstagramTheme.dp(context, 10)
+        );
+        header.setBackground(InstagramTheme.rowRipple(theme));
+        header.setClickable(true);
+        header.setFocusable(true);
+
+        ImageView icon = new ImageView(context);
+        int iconSize = InstagramTheme.dp(context, 24);
+        icon.setImageDrawable(new InstagramTheme.DownloadIcon(theme.title, InstagramTheme.dp(context, 2)));
+        icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(iconSize, iconSize);
+        iconParams.setMarginEnd(InstagramTheme.dp(context, 16));
+        header.addView(icon, iconParams);
+
+        TextView title = new TextView(context);
+        title.setText("Download");
+        title.setTextColor(theme.title);
+        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+        header.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        ImageView arrow = new ImageView(context);
+        arrow.setImageDrawable(new InstagramTheme.Chevron(theme.summary, InstagramTheme.dp(context, 2)));
+        arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        header.addView(arrow, new LinearLayout.LayoutParams(
+                InstagramTheme.dp(context, 16), InstagramTheme.dp(context, 24)));
+
+        LinearLayout children = new LinearLayout(context);
+        children.setOrientation(LinearLayout.VERTICAL);
+        children.setPaddingRelative(InstagramTheme.dp(context, 24), 0, 0, 0);
+        children.setVisibility(View.GONE);
+
+        addSwitchRow(children, theme,
+                "download_reels",
+                true,
+                "Download Reels",
+                "Download any reel without watermark from its menu.");
+        addSwitchRow(children, theme,
+                "download_comments",
+                true,
+                "Download Comments",
+                "Save photos, GIFs, and stickers from comments.");
+
+        header.setOnClickListener(v -> {
+            boolean expanded = children.getVisibility() == View.VISIBLE;
+            children.setVisibility(expanded ? View.GONE : View.VISIBLE);
+            arrow.setRotation(expanded ? 0f : 90f);
+        });
+
+        parent.addView(header, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        parent.addView(children, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 }
