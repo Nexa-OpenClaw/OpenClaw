@@ -29,13 +29,6 @@ internal object AppCompatibilities {
             apkFileType = ApkFileType.APK,
             appIconColor = INSTAGRAM_COLOR,
             signatures = setOf(INSTAGRAM_SIGNER_SHA256, META_ROTATED_SIGNER_SHA256),
-            targets = listOf(
-                AppTarget(
-                    version = INSTAGRAM_TARGET_VERSION,
-                    versionCodes = INSTAGRAM_TARGET_VERSION_CODES,
-                    minSdk = INSTAGRAM_TARGET_MIN_SDK,
-                ),
-            ),
         ),
     )
 }
