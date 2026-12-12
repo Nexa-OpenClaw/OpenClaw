@@ -1,0 +1,196 @@
+package app.custom.instagram.extension.settings;
+
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.content.res.Configuration;
+import android.content.res.TypedArray;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PixelFormat;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.RippleDrawable;
+import android.util.TypedValue;
+
+/**
+ * Instagram Prism light/dark theme colors and native monochrome vector drawables.
+ */
+final class InstagramTheme {
+    final boolean dark;
+    final int background;
+    final int title;
+    final int summary;
+    final int divider;
+    final int accent;
+
+    private InstagramTheme(boolean dark, int background, int title, int summary, int divider, int accent) {
+        this.dark = dark;
+        this.background = background;
+        this.title = title;
+        this.summary = summary;
+        this.divider = divider;
+        this.accent = accent;
+    }
+
+    static InstagramTheme of(Context context) {
+        int night = context.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+        boolean dark = night == Configuration.UI_MODE_NIGHT_YES;
+        return new InstagramTheme(
+                dark,
+                themeColor(context, android.R.attr.colorBackground, dark ? 0xFF0C1014 : 0xFFFFFFFF),
+                themeColor(context, android.R.attr.textColorPrimary, dark ? 0xFFF8F9F9 : 0xFF0C1014),
+                themeColor(context, android.R.attr.textColorSecondary, dark ? 0xFFA2AAB4 : 0xFF6A717A),
+                dark ? 0xFF2B3036 : 0xFFDBDFE4,
+                dark ? 0xFF8593FF : 0xFF3849DA
+        );
+    }
+
+    static RippleDrawable rowRipple(InstagramTheme theme) {
+        int rippleColor = (theme.summary & 0x00FFFFFF) | 0x33000000;
+        return new RippleDrawable(ColorStateList.valueOf(rippleColor), null, new ColorDrawable(0xFFFFFFFF));
+    }
+
+    static int dp(Context context, int value) {
+        return Math.round(TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_DIP, value, context.getResources().getDisplayMetrics()));
+    }
+
+    private static int themeColor(Context context, int attr, int fallback) {
+        TypedArray array = context.obtainStyledAttributes(new int[]{attr});
+        try {
+            return array.getColor(0, fallback);
+        } finally {
+            array.recycle();
+        }
+    }
+
+    /** Monochrome 24dp sliders/tune icon matching Instagram's outline settings icons. */
+    static final class TuneIcon extends Drawable {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+        TuneIcon(int color, float strokeWidth) {
+            paint.setColor(color);
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(strokeWidth);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            float w = getBounds().width();
+            float h = getBounds().height();
+            float pad = w * 0.16f;
+            float left = pad;
+            float right = w - pad;
+
+            float y1 = h * 0.32f;
+            float k1 = w * 0.36f;
+            float r = w * 0.08f;
+            canvas.drawLine(left, y1, k1 - r, y1, paint);
+            canvas.drawLine(k1 + r, y1, right, y1, paint);
+            canvas.drawCircle(k1, y1, r, paint);
+
+            float y2 = h * 0.68f;
+            float k2 = w * 0.64f;
+            canvas.drawLine(left, y2, k2 - r, y2, paint);
+            canvas.drawLine(k2 + r, y2, right, y2, paint);
+            canvas.drawCircle(k2, y2, r, paint);
+        }
+
+        @Override
+        public void setAlpha(int alpha) {
+            paint.setAlpha(alpha);
+        }
+
+        @Override
+        public void setColorFilter(ColorFilter colorFilter) {
+            paint.setColorFilter(colorFilter);
+        }
+
+        @Override
+        public int getOpacity() {
+            return PixelFormat.TRANSLUCENT;
+        }
+    }
+
+    /** Subtle right-pointing chevron matching Instagram's settings rows. */
+    static final class Chevron extends Drawable {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+        Chevron(int color, float strokeWidth) {
+            paint.setColor(color);
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(strokeWidth);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeJoin(Paint.Join.ROUND);
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            float w = getBounds().width();
+            float h = getBounds().height();
+            float cx = w * 0.45f;
+            float cy = h * 0.5f;
+            float arm = Math.min(w, h) * 0.22f;
+            canvas.drawLine(cx - arm * 0.5f, cy - arm, cx + arm * 0.5f, cy, paint);
+            canvas.drawLine(cx + arm * 0.5f, cy, cx - arm * 0.5f, cy + arm, paint);
+        }
+
+        @Override
+        public void setAlpha(int alpha) {
+            paint.setAlpha(alpha);
+        }
+
+        @Override
+        public void setColorFilter(ColorFilter colorFilter) {
+            paint.setColorFilter(colorFilter);
+        }
+
+        @Override
+        public int getOpacity() {
+            return PixelFormat.TRANSLUCENT;
+        }
+    }
+
+    /** Back arrow for the Customization screen header. */
+    static final class BackArrow extends Drawable {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+        BackArrow(int color, float strokeWidth) {
+            paint.setColor(color);
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(strokeWidth);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeJoin(Paint.Join.ROUND);
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            float w = getBounds().width();
+            float h = getBounds().height();
+            float cy = h * 0.5f;
+            float left = w * 0.22f;
+            float right = w * 0.78f;
+            float head = w * 0.24f;
+            canvas.drawLine(left, cy, right, cy, paint);
+            canvas.drawLine(left, cy, left + head, cy - head, paint);
+            canvas.drawLine(left, cy, left + head, cy + head, paint);
+        }
+
+        @Override
+        public void setAlpha(int alpha) {
+            paint.setAlpha(alpha);
+        }
+
+        @Override
+        public void setColorFilter(ColorFilter colorFilter) {
+            paint.setColorFilter(colorFilter);
+        }
+
+        @Override
+        public int getOpacity() {
+            return PixelFormat.TRANSLUCENT;
+        }
+    }
+}

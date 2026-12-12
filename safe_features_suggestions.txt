@@ -1,0 +1,304 @@
+HUSHGRAM (v0.0.24 / Instagram 457.0.0.55.73) - SAFE FEATURES & SUGGESTIONS
+==============================================================================
+
+1. TOP RECOMMENDED SAFE FEATURES TO ENABLE (100% CLIENT-SIDE)
+------------------------------------------------------------------------------
+These do NOT change what Instagram sends to Meta (no red "!" warning):
+
+[Ads & Clean Feed]
+  - Hide ads (hides sponsored posts, reels, stories, comment ads)
+  - Hide suggested posts / Hide suggested stories / Hide suggested reels
+  - Hide Threads / Hide notes / Hide Meta AI / Hide "People you may know"
+  - Following feed as default / Hide "For you" or clean up Home
+
+[Privacy & Link Hygiene]
+  - Sanitize sharing links (strips ?igsh=... tracking params locally before copy/share)
+  - Open links in external browser (opens links in your browser instead of IG in-app WebView)
+  - Allow screenshots (local flag removal on disappearing media / protected screens)
+  - Lock messages / Hidden chats (local PIN/biometric lock on device)
+
+[Accidental-Tap Guards]
+  - Ask before a call
+  - Ask before a follow
+  - Ask before a like
+  - Ask before a refresh
+  - Don't reply on comment tap
+
+[Downloads & Media Quality]
+  - Download any post / Download any reel / Download any story / Download voice messages
+  - Default playback quality / Keep the reel speed / Reels playback speed
+  - Disable auto-play / Control taps and volume on Reels
+  - Clear the media cache (frees local storage automatically)
+
+[Stability & Annoyance Fixes]
+  - Remove build expired popup (stops "update Instagram" nag dialogs)
+  - Back closes the comment photo / Back leaves Home
+
+
+2. SAFE FEATURES YOU CAN PORT / IMPLEMENT FROM OTHER BUNDLES
+------------------------------------------------------------------------------
+Good client-side / device-side additions not currently in HushGram:
+  - Block Telemetry & Trackers (from kveld9/kveld-extra-morphe-patches)
+  - Block Crash & Diagnostics (from kveld9/kveld-extra-morphe-patches)
+  - Strip Unused Permissions (from kveld9/kveld-extra-morphe-patches)
+  - Hide App Rating Prompt (from kveld9/kveld-extra-morphe-patches)
+  - Keep screen on while playing video (from warleysr/instagram-patches)
+  - Keep DM scroll position (from dawidd612/dudeks-morphe-patches)
+  - Force notification grouping (from giaaaacomo/nifty-patches-selection)
+
+
+3. ALL 192 CLIENT-SIDE SAFE PATCHES IN HUSHGRAM (BY CATEGORY)
+------------------------------------------------------------------------------
+
+[Ads] (4)
+  - Hide ads
+  - Hide Instagram Plus prompts
+  - Hide Made with Edits
+  - Hide paid partnership Reels
+
+[Comments] (14)
+  - Back closes the comment photo
+  - Control the reel above comments
+  - Copy comment
+  - Don't reply on comment tap
+  - Hide captions
+  - Hide comments
+  - Hide GIFs in comments
+  - Hide the comment emoji row
+  - Hide the reply box on stories
+  - Open comment GIFs full screen
+  - Open comments without the keyboard
+  - Save comment photo
+  - Search comments
+  - Zoom comment photos
+
+[Downloads] (13)
+  - Copy links from chat buttons
+  - Download any reel
+  - Download any story
+  - Download any video
+  - Download voice messages
+  - Keep HDR on photo uploads
+  - Keep HDR on video uploads
+  - Keep online history
+  - Keep story viewers
+  - Record calls
+  - Save chat photos and videos
+  - Save profile picture
+  - Upload stories at full quality
+
+[Feed] (16)
+  - Ambient light
+  - Ask before a refresh
+  - Back leaves Home
+  - Carousel arrows
+  - Hide posts when you block someone
+  - Hide Reels in the feed
+  - Hide suggested posts
+  - Hide the home feed
+  - Keep Home's top bar
+  - Keep your place in Home
+  - Rounded post corners
+  - Show a post's exact time
+  - Show hidden like counts
+  - Start Home on Following
+  - Stop swipe to create
+  - Stop swiping between tabs
+
+[Fixes] (15)
+  - Auto scroll in Home
+  - Hide the Community Standards reminder
+  - Keep story buttons below the story
+  - Let the screen sleep when a reel stops
+  - Open reel links on that reel
+  - Phone layout on big screens
+  - Restore trust on re-signed builds
+  - Save in the post menu
+  - Shorter Active now
+  - Skip the collections tray
+  - Start on x86 devices
+  - Stop background wake-ups
+  - Turn off HDR brightness boosts
+  - Use the highest refresh rate
+  - Watch again in the feed
+
+[Ghost mode] (1)
+  - Block likes, replies and posts in Ghost mode
+
+[Interaction] (16)
+  - Ask before a call
+  - Ask before a like
+  - Change the like animation
+  - Chat bubbles
+  - Expand captions
+  - Hide activity bubbles
+  - Hide group buttons on the share sheet
+  - Hide the audio icon on posts
+  - Hide the line under names
+  - Hide the Repost button
+  - Hide the Share button
+  - Keep the tab bar on reel links
+  - Long press to zoom
+  - Reels on Home below the name
+  - Swipe through a chat's photos and posts
+  - Swipe through saved reels
+
+[Interface] (16)
+  - Accent color
+  - Emoji style
+  - Font
+  - Glass tab bar
+  - Group Instagram's notifications
+  - Hide Follow on feed posts
+  - Hide Followers and Following on profiles
+  - Hide Meta AI
+  - Hide the Explore grid
+  - Hide the Reels tab
+  - Home header text
+  - Map button on Search
+  - Pure black dark mode
+  - Remove the empty space at the bottom
+  - Show all recent searches
+  - Tab bar layout
+
+[Messages] (14)
+  - Allow screenshots
+  - Center names in chats
+  - Chat history tools
+  - Chat plus menu
+  - Glass in chats
+  - Hide Instants
+  - Hide suggested accounts in DMs
+  - Hide the notes row
+  - Hide the search bar in Messages
+  - Mark one-time photos and videos
+  - Message box buttons
+  - Preview chats
+  - Show when someone was last active
+  - Swipe through a chat's reels
+
+[Playback] (16)
+  - Control taps and volume on Reels
+  - Data saver
+  - Default playback quality
+  - Hold for 2x on feed videos
+  - Keep a seek bar on Reels
+  - Keep playing in the background
+  - Keep the reel speed
+  - Resume long videos
+  - Seek bar on feed videos
+  - Speed button on stories
+  - Start feed videos with sound
+  - Start reels with sound
+  - Start stories with sound
+  - Stop videos looping
+  - Tap a feed video to pause it
+  - Tap to play
+
+[Privacy] (12)
+  - App-only proxy
+  - Explore without personalization
+  - Hide New message button and suggestions
+  - Hide reels you've seen
+  - Keep photo locations from Instagram
+  - Lock your messages
+  - Open links in external browser
+  - Remove the advertising ID
+  - Sanitize sharing links
+  - Search blocked accounts
+  - Skip the ad data reminder
+  - Skip the contacts and location popups
+
+[Profiles] (13)
+  - Ask before a follow
+  - Hide highlights
+  - Hide Notes on profile pictures
+  - Hide profile banners
+  - Hide profile tabs
+  - Hide suggested accounts in Reels
+  - Hide suggested people on profiles
+  - Hide the Threads button
+  - Keep the tab bar on a reel's profile
+  - Profile posts as a list
+  - Saved on your profile
+  - Sent follow requests
+  - Swipe left to open the profile
+
+[Reels] (15)
+  - Blur the bars around Reels
+  - Double tap to skip on Reels
+  - Find the reel you came from
+  - Full screen Reels and Home
+  - Hide AI-labeled reels
+  - Hide lives in Reels
+  - Hide reels by caption words
+  - Hide reels with few views
+  - Hide the 2x popup on Reels
+  - Keep Reels auto scroll on
+  - Keep the Reels top bar
+  - Pinch to zoom on Reels
+  - Show a reel's exact time
+  - Stop Reels scrolling
+  - Turn off double tap to like
+
+[Settings] (6)
+  - Clear the media cache
+  - Hide rows in Instagram's settings
+  - HushGram launch screen
+  - HushGram settings
+  - Pick the app icon
+  - Select all in Your activity
+
+[Stories] (16)
+  - Hide Follow on stories
+  - Hide suggested stories
+  - iOS look for shared posts
+  - Keep stories playing while zooming
+  - Loop a story
+  - See who a story mentions
+  - Seek bar on stories
+  - Show a story's exact time
+  - Smooth story opening
+  - Stop Story auto-advance
+  - Stop swipe up to reply
+  - Stories priority
+  - Story ring size
+  - Story rings on saved posts
+  - Story text fonts
+  - Thicker story progress bar
+
+[Updates] (5)
+  - Change version code
+  - GmsCore support
+  - Install next to Instagram
+  - Remove build expired popup
+  - Run without Play services
+
+
+4. META-VISIBLE PATCHES (MARKED WITH RED "!" IN HUSHGRAM - 24 PATCHES)
+------------------------------------------------------------------------------
+These alter network requests / telemetry sent to Meta. Use cautiously or avoid on main account:
+  [!] [Comments] Translate comments automatically
+  [!] [Downloads] Ask for VP9 instead of AV1
+  [!] [Downloads] Full resolution photos
+  [!] [Downloads] Keep in chat
+  [!] [Fixes] Three-dot menu items
+  [!] [Ghost mode] Don't report Blend visits
+  [!] [Ghost mode] Don't report screenshots
+  [!] [Ghost mode] Don't send feed view history
+  [!] [Ghost mode] Hide that you're typing
+  [!] [Ghost mode] Hide your active status
+  [!] [Ghost mode] Read messages without the seen receipt
+  [!] [Ghost mode] View DM photos and videos anonymously
+  [!] [Ghost mode] View live anonymously
+  [!] [Ghost mode] View stories anonymously
+  [!] [Messages] Primary and General tabs
+  [!] [Messages] Split the notes row
+  [!] [Privacy] Call blocker
+  [!] [Privacy] Don't save recent searches
+  [!] [Privacy] Don't send reel watch history
+  [!] [Privacy] Spoof location
+  [!] [Profiles] Jump a profile's posts to a date
+  [!] [Profiles] Show if a profile follows you
+  [!] [Profiles] Sort reels on profiles
+  [!] [Reels] Clean up Reels

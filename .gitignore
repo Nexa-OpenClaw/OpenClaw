@@ -1,0 +1,6 @@
+HushGram/
+instagram/.gradle/
+instagram/build/
+instagram/**/build/
+instagram/local.properties
+instagram/.git/

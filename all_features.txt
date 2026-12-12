@@ -1,0 +1,251 @@
+HUSHGRAM ALL FEATURES (216 PATCHES - Instagram 457.0.0.55.73)
+==============================================================================
+Tags: [Opt-in] = disabled in Simple mode | [Meta-visible !] = Meta can see it
+
+[Ads] (4)
+  - Hide ads: Hides sponsored posts, reels, stories and the ad in comments, and leaves no gap where an ad would have been.
+  - Hide Instagram Plus prompts: Takes Instagram's offers to try Plus out of chats, stories and menus.
+  - Hide Made with Edits: Takes the "Made with Edits" label out of the line under the author of posts in your feed.
+  - Hide paid partnership Reels: Leaves out reels with a Paid partnership label, and reels Instagram marks as boosted.
+
+[Comments] (15)
+  - Back closes the comment photo: Back on a photo you opened from a comment closes the photo and leaves the comments where they were, instead of closing the comm...
+  - Control the reel above comments: With a reel's comments open, a tap on the reel above them pauses or plays it and a hold plays it at 2x, and the comments stay o...
+  - Copy comment: Adds Copy and Copy username to the menu you get on a comment, so you can copy its text or the commenter's username.
+  - Don't reply on comment tap: Tapping a comment no longer opens the reply bar and the keyboard.
+  - Hide captions: Takes the caption off posts in your feed and off reels.
+  - Hide comments: Takes the Comment button and the comment count off posts in your feed.
+  - Hide GIFs in comments: Takes GIFs and stickers out of comments, and the GIF button off the comment box.
+  - Hide the comment emoji row: Takes the row of quick emoji off above the comment box.
+  - Hide the reply box on stories: Takes the Send message box off the bottom of other people's stories.
+  - Open comment GIFs full screen: Tapping a GIF in a comment opens it full screen instead of starting a reply.
+  - Open comments without the keyboard: Comments open with the keyboard down.
+  - Save comment photo: Adds Save to the menu you get by pressing and holding a comment that has its own photo, GIF or sticker, saving the largest size...
+  - Search comments: Adds a search box above a post's comments.
+  - Translate comments automatically [Meta-visible !]: Comments and post captions Instagram offers to translate are translated as they show, as if you'd tapped See translation, one a...
+  - Zoom comment photos: Tapping a photo in a comment opens it full screen, where you can zoom in.
+
+[Downloads] (16)
+  - Ask for VP9 instead of AV1 [Meta-visible !]: Tells Instagram your phone has no AV1 decoder, which takes a restart.
+  - Copy links from chat buttons: Adds Copy link to the menu you get when you hold a chat message with link buttons, like the ones automated accounts send.
+  - Download any reel: Adds Download to the menu of every reel and saves it without Instagram's watermark.
+  - Download any story: Adds Download to the menu of anyone's story.
+  - Download any video: Adds Download to video posts in your feed, saving the video without Instagram's watermark.
+  - Download voice messages: Adds Save to the menu you get when you hold a voice message in a chat.
+  - Full resolution photos [Meta-visible !]: Loads photos in the largest size Instagram sends instead of one picked for your screen.
+  - Keep HDR on photo uploads: Lets an Ultra HDR photo you post keep its HDR gain map on Android 14 and newer.
+  - Keep HDR on video uploads: Encodes an HDR video you post in HDR on Android 13 and newer, on phones where Instagram would make it SDR.
+  - Keep in chat [Meta-visible !]: Keeps view once and replayable photos and videos in your chats after you open them, so they don't disappear.
+  - Keep online history: Keeps a list on your phone of when people in your messages came online and went offline, from the active status Instagram alrea...
+  - Keep story viewers: Keeps a list on your phone of who viewed each of your stories, from the viewer list Instagram already shows you, and sets it be...
+  - Record calls: Adds a record button to the call screen that saves the call's sound, both sides, to your phone.
+  - Save chat photos and videos: Adds Save to the menu you get when you hold a photo or video in a chat.
+  - Save profile picture: Adds Save profile picture, View profile picture, Copy username, Copy full name and Copy bio to the menu on someone's profile.
+  - Upload stories at full quality: Sends the video stories you post at 1080p and a higher bitrate, as Instagram does with its own Upload at highest quality settin...
+
+[Feed] (16)
+  - Ambient light: Puts a soft glow in a post's own colors around its photo or video in Home and Following, and in the bands around a reel that do...
+  - Ask before a refresh: Asks you to confirm before pulling down, or tapping the tab you're on again, refreshes Home, Reels or another list, so an accid...
+  - Back leaves Home: Makes Back on Home leave Instagram at once, instead of first scrolling the feed to the top and reloading it or saying "Tap agai...
+  - Carousel arrows: Puts a back and a next arrow on a post's carousel in Home and Following, so a tap moves to the next photo or video without a sw...
+  - Hide posts when you block someone: Takes the posts of someone you block out of Home right away, instead of after you refresh it, and can skip the message Instagra...
+  - Hide Reels in the feed: Removes the rows of suggested reels from your home feed.
+  - Hide suggested posts: Removes posts from accounts you don't follow, suggested accounts, surveys and shopping rows from Home.
+  - Hide the home feed: Empties your home feed on purpose, so Home shows only the stories row.
+  - Keep Home's top bar: Keeps the Instagram logo and the buttons beside it at the top of Home while you scroll.
+  - Keep your place in Home: Coming back to Instagram leaves Home on the post you were on, however long you were away, instead of reloading it and jumping t...
+  - Rounded post corners: Rounds the corners of a post's photo, video and carousel pages in Home and Following, and of reels and stories if you like, at...
+  - Show a post's exact time: Shows the date and time a post went up, like Oct 2, 3:45 PM, instead of how long ago.
+  - Show hidden like counts: Shows how many likes a post or reel has when its owner hid the count, as long as Instagram's server still sends the number.
+  - Start Home on Following: Opens Home on posts from accounts you follow instead of For you.
+  - Stop swipe to create: Stops a sideways swipe on Home from opening the camera, or from opening Messages.
+  - Stop swiping between tabs: Stops a sideways swipe from moving between Home, Reels and the other main tabs.
+
+[Fixes] (16)
+  - Auto scroll in Home: Moves Home on to the next post by itself.
+  - Hide the Community Standards reminder: Takes the banner reminding you to be respectful off the bottom of a chat.
+  - Keep story buttons below the story: With a large font or display size, the reply box and buttons along the bottom of a story move down into the empty space under i...
+  - Let the screen sleep when a reel stops: Instagram keeps the screen on while Reels is open, even with a reel paused.
+  - Open reel links on that reel: A reel link opens on the reel it points to, instead of another reel Instagram kept on your phone playing first.
+  - Phone layout on big screens: On a foldable or tablet, Instagram keeps its phone layout across the whole screen, with the tab bar at the bottom instead of do...
+  - Restore trust on re-signed builds: Lets Instagram's own checks of who signed the app pass on a patched build, so the parts that need them keep working.
+  - Save in the post menu: Adds Save to the menu behind the three dots on posts in your feed, and switches that take the Save button, the Like button, the...
+  - Shorter Active now: Someone shows as Active now for one minute after they leave, like on the website, instead of six and a half.
+  - Skip the collections tray: Saving a post or reel shows Instagram's Saved message instead of the tray that asks you to start a collection.
+  - Start on x86 devices: Stops Instagram from crashing or freezing on x86 devices that run its code through a translator, such as some Chromebooks and e...
+  - Stop background wake-ups: Stops seven things that keep Instagram busy while it's in the background.
+  - Three-dot menu items [Meta-visible !]: Lets you leave Report, Mute and other items out of the menus behind the three dots on posts, reels and stories.
+  - Turn off HDR brightness boosts: Stops HDR photos and reels from making the screen brighter than everything else.
+  - Use the highest refresh rate: Asks Android to run Instagram at your screen's fastest refresh rate, at the same resolution, so scrolling looks smoother on a 9...
+  - Watch again in the feed: When a reel in your feed ends, Watch again plays it over right there instead of opening it in Reels, and Hide Watch more reels...
+
+[Ghost mode] (10)
+  - Block likes, replies and posts in Ghost mode: While Ghost mode is on, liking, commenting, replying to a story, posting a story or post and copying or sharing a link do nothi...
+  - Don't report Blend visits [Meta-visible !]: Stops Instagram from telling a chat that you opened its Blend.
+  - Don't report screenshots [Meta-visible !]: Stops Instagram from telling people when you take a screenshot of their disappearing photo or video.
+  - Don't send feed view history [Meta-visible !]: Stops Instagram from learning which posts in Home you looked at and for how long.
+  - Hide that you're typing [Meta-visible !]: Stops the people you're chatting with from seeing when you're typing.
+  - Hide your active status [Meta-visible !]: Stops people from seeing Active now for you while you use Instagram.
+  - Read messages without the seen receipt [Meta-visible !]: Opening a chat no longer tells people you've seen their messages.
+  - View DM photos and videos anonymously [Opt-in] [Meta-visible !]: Holds back the Opened notice for view once photos and videos in messages, so the sender doesn't see you opened them.
+  - View live anonymously [Meta-visible !]: Keeps you off the viewer list of the lives you watch, so the host isn't told you're there.
+  - View stories anonymously [Meta-visible !]: Keeps you off the viewer list of the stories you watch.
+
+[Interaction] (16)
+  - Ask before a call: Asks you to confirm before a call starts from a chat, so a stray tap on the call button doesn't ring anyone, and can take the c...
+  - Ask before a like: Asks you to confirm before the Like button under a post, on a reel or on a comment likes or unlikes it, so a stray tap doesn't...
+  - Change the like animation: Lets you pick the animation that plays when you double tap a post to like it.
+  - Chat bubbles: Lets a chat's message notification open as an Android bubble that floats over other apps (Android 11 or newer).
+  - Expand captions: Shows the whole caption on posts in your feed and on reels, or as many lines as you pick, before "more", and can take the hasht...
+  - Hide activity bubbles: Takes the little round pictures off posts and reels that show a friend liked, commented on or reshared them.
+  - Hide group buttons on the share sheet: Takes the New group button and the button that sends to several people as a group off the share sheet, and lets you pick which...
+  - Hide the audio icon on posts: Takes the speaker icon off videos in your feed.
+  - Hide the line under names: Takes the song, the place, suggestions and the other labels off the line under the name on posts in your feed and on reels, and...
+  - Hide the Repost button: Takes the Repost button and its count off posts and reels, so nothing gets reposted by mistake.
+  - Hide the Share button: Takes the Share button and its count off posts in your feed and off reels.
+  - Keep the tab bar on reel links: A reel link you open from another app plays on the tab you were on, with the tab bar under it.
+  - Long press to zoom: Press and hold a photo in a feed to see it twice as big around your finger, and let go to close it.
+  - Reels on Home below the name: Shows reels on Home like other posts, with the name and the three-dot menu above the whole video instead of on top of it.
+  - Swipe through a chat's photos and posts: Open a photo, video or shared post from a chat and swipe up through the chat's other photos, videos and shared posts, in chat o...
+  - Swipe through saved reels: A reel you open in Reels from your saved posts or a collection, with Watch more reels or a tap, swipes through the reels you sa...
+
+[Interface] (16)
+  - Accent color: Swaps Instagram's blue on Follow buttons, links and other highlights for purple, pink, red, orange, green, teal or your wallpap...
+  - Emoji style: Shows every emoji in Google's style instead of your phone's own, or in a free emoji pack (Twemoji, OpenMoji, Blobmoji) or a col...
+  - Font: Lets you pick the font Instagram's text uses: Instagram's own, your phone's, or a .ttf or .otf file.
+  - Glass tab bar: Draws the tab bar as a floating, rounded pill of frosted glass that blurs what's behind it (Android 12 and newer), with a highl...
+  - Group Instagram's notifications: Puts Instagram's notifications in one group, or in a group for each type, so they don't fill your notification shade.
+  - Hide Follow on feed posts: Takes the Follow and Subscribe buttons off the top of posts in your feed.
+  - Hide Followers and Following on profiles: Takes the Followers and Following buttons, or just their numbers, off the top of profiles.
+  - Hide Meta AI: Removes Meta AI from Instagram's search bars, messages, home top bar, reels menus, share sheet, stories and feed, and its resty...
+  - Hide the Explore grid: Empties the grid of posts and reels on the Search tab.
+  - Hide the Reels tab: Takes the Reels tab off the tab bar and brings Tab order, which puts your tabs in the order you pick.
+  - Home header text: Puts words of your own, or a picture, at the top of Home in place of Instagram's logo.
+  - Map button on Search: Adds a map button to the Search tab's top bar.
+  - Pure black dark mode [Opt-in]: Makes Instagram's dark mode pure black instead of dark gray, on the menus that slide up from the bottom, the one you get by hol...
+  - Remove the empty space at the bottom: Takes away the empty gap Instagram leaves under its tab bar for a navigation bar that isn't there.
+  - Show all recent searches: Lists every recent search under the search bar instead of the first few.
+  - Tab bar layout: Lets you keep the newer tab bar, where you swipe between every tab, or the classic one, instead of the one Instagram picks for...
+
+[Messages] (16)
+  - Allow screenshots: Lets you take screenshots and record your screen where Instagram normally blocks it, such as disappearing photos and videos in...
+  - Center names in chats: Puts the name and username at the top of a chat in the middle of the bar, or as near the middle as the call buttons leave room...
+  - Chat history tools: Tap the clock button at the top of a chat, or long press its name, to jump to its first message or to a date, or to save the ch...
+  - Chat plus menu: Lets you take Saved, AI images and Draw off the plus menu in a chat's message bar, and move the gallery and microphone buttons...
+  - Glass in chats: Gives a chat's top bar and message bar frosted glass that blurs the messages under them (Android 12 and newer) and puts the bac...
+  - Hide Instants: Takes the stack of Instants out of your messages.
+  - Hide suggested accounts in DMs: Takes the Accounts to follow section off the bottom of your messages, and More suggestions out of Messages search.
+  - Hide the notes row: Takes the row of notes, and the Map bubble in it, off the top of your messages.
+  - Hide the search bar in Messages: Takes the search bar and its Filter button off the top of your messages, the Meta AI bar too.
+  - Mark one-time photos and videos: Puts a border and Instagram's own view once icon on a one-time photo or video in a chat, so you can tell it before you open it.
+  - Message box buttons: Lets you take the gallery, sticker and voice message buttons off the message box of a chat, and keep the text box and Send.
+  - Preview chats: Long press a chat in your messages and tap Preview to read its newest messages without opening it, so nobody sees Seen.
+  - Primary and General tabs [Meta-visible !]: Adds the Primary and General tabs professional accounts get to your messages, for any account.
+  - Show when someone was last active: Shows the exact time someone was last on, like Active at 3:42 PM, in your messages and in a chat, instead of Active 3h ago.
+  - Split the notes row [Meta-visible !]: Splits the row of notes at the top of your messages into three stacks, Instants, Notes and Stories, the layout Instagram is try...
+  - Swipe through a chat's reels: Swiping up on a reel you opened from a chat goes through the other reels shared in that chat before any suggested reels, can st...
+
+[Playback] (16)
+  - Control taps and volume on Reels: Lets you choose what a single tap on a reel does: Instagram's default, pause, mute, or keep playing.
+  - Data saver: Saves mobile data by loading smaller photos and starting videos at the lowest quality.
+  - Default playback quality: Plays videos, reels and video stories at the quality you choose, instead of the one Instagram picks as it plays.
+  - Hold for 2x on feed videos: Press and hold a video in a feed to play it at 2x with Instagram's own speed-up, and let go for normal speed, or keep it at 2x...
+  - Keep a seek bar on Reels: Keeps a seek bar under every reel, short ones too, with the time played and the reel's length above it, like 0:10 / 0:55.
+  - Keep playing in the background: A video or reel playing with sound keeps going when you leave Instagram or turn the screen off, with a notification to pause or...
+  - Keep the reel speed: Keeps the 2x speed on for the next reels after you lock a reel at 2x (hold its edge, then slide down), until you slide the lock...
+  - Resume long videos: A video or reel longer than two minutes picks up where you left off the next time you play it on the same account.
+  - Seek bar on feed videos: Shows a bar along the bottom of the video playing in your feed that you can drag to jump to any point in it.
+  - Speed button on stories: Puts a speed button at the top of a video story.
+  - Start feed videos with sound: Starts videos on Home with their sound on, the same as tapping a video's speaker, and a photo post's song too, or keeps videos...
+  - Start reels with sound: A reel you open from the Reels tab, a profile, a chat or a post on Home plays with sound, and Home is muted again when you go b...
+  - Start stories with sound: Opens stories with their sound on, the same as tapping Instagram's speaker.
+  - Stop videos looping: Feed videos and reels stop at their last frame instead of playing again.
+  - Tap a feed video to pause it: A tap on the video playing in a feed pauses it in place instead of opening it in Reels, and another tap plays it again.
+  - Tap to play: Makes videos, reels and stories wait for your tap instead of starting by themselves, like Instagram does when it saves mobile d...
+
+[Privacy] (16)
+  - App-only proxy: Sends Instagram through an HTTP proxy you set, without changing the proxy for other apps or the phone.
+  - Call blocker [Meta-visible !]: Lets you choose who can ring your phone with an Instagram call: everyone, nobody, only people on your list, or everyone except...
+  - Don't save recent searches [Meta-visible !]: Keeps the accounts and tags you open from search out of your Recent list.
+  - Don't send reel watch history [Meta-visible !]: Stops Instagram from learning which reels you watched and how far you got.
+  - Explore without personalization: Opens Explore on the grid that isn't personalized every time, without the toast that says so, and keeps it from switching back...
+  - Hide New message button and suggestions: Takes the New message button off the top of your messages, and the Suggested people off the New message screen.
+  - Hide reels you've seen: Leaves reels you've already watched out of the Reels tab when Instagram shows them again.
+  - Keep photo locations from Instagram: Stops Instagram from reading where the photos and videos in your gallery were taken.
+  - Lock your messages: Covers your inbox and chats, all of Instagram, or just the single chats you pick under Locked chats, until your fingerprint, fa...
+  - Open links in external browser: Opens web links you tap in your usual browser instead of Instagram's built-in one, without Instagram's click tracker.
+  - Remove the advertising ID: Stops Instagram from reading your phone's advertising ID, which ad companies use to follow you between apps.
+  - Sanitize sharing links: Removes tracking tags from the links you copy or share, and opens bio links without Instagram's click tracker.
+  - Search blocked accounts: Adds a search box above your blocked accounts that finds them by username or name.
+  - Skip the ad data reminder: Stops Instagram's reminder to review whether it can process your data for ads from opening by itself.
+  - Skip the contacts and location popups: Stops the screens asking you to sync your contacts and turn on location services from opening each time Instagram starts.
+  - Spoof location [Meta-visible !]: Tells Instagram your phone is at a place you pick, for the location sticker, nearby places and maps.
+
+[Profiles] (16)
+  - Ask before a follow: Asks you to confirm before a Follow or Follow back button follows someone or sends them a request, so a stray tap on a profile...
+  - Hide highlights: Takes the row of story highlights off profiles, yours and other people's.
+  - Hide Notes on profile pictures: Takes the Notes bubble off profile pictures, yours included.
+  - Hide profile banners: Adds switches that take the Threads badge, Facebook and WhatsApp links, the profile song, interests, channel invites, the row o...
+  - Hide profile tabs: Lets you take the Subscriptions, Reels, Reposts and Tagged tabs off profiles, yours and other people's, and keep the grid.
+  - Hide suggested accounts in Reels: Leaves out the cards of accounts to follow that Instagram puts between reels, and on switches of their own its Catch up with fr...
+  - Hide suggested people on profiles: Takes Suggested for you and the Discover people button off profiles.
+  - Hide the Threads button: Takes the Threads button off the top of profiles, with switches for the Create button, Share profile and the empty profile prom...
+  - Jump a profile's posts to a date [Meta-visible !]: Puts a calendar on a profile's top bar.
+  - Keep the tab bar on a reel's profile: A profile you open from a reel stays on the tab you're on, with the tab bar under it.
+  - Profile posts as a list: Opening someone's profile takes you on to their posts as a scrolling list of full posts.
+  - Saved on your profile: Adds a bookmark to the tabs on your own profile, beside posts, reels and tagged, that opens Saved on All, a handle to drag thro...
+  - Sent follow requests: Keeps a list of the accounts you've asked to follow that haven't let you in yet, with their pictures and names.
+  - Show if a profile follows you [Meta-visible !]: Adds Follows you or Doesn't follow you beside the name on someone's profile.
+  - Sort reels on profiles [Meta-visible !]: Brings back the arrow next to Reels on a profile, with Latest and Most viewed, on profiles where Instagram took it away.
+  - Swipe left to open the profile: Makes a left swipe on a reel open the profile of the person who posted it, like Instagram used to.
+
+[Reels] (16)
+  - Blur the bars around Reels: Shows a blurred copy of a reel above and below it, or beside it, where Instagram would leave black bars.
+  - Clean up Reels [Meta-visible !]: Hides extra buttons and prompts on reels, such as Follow, Edits, templates, Meta AI, Ray-Ban Meta glasses, friends' activity, t...
+  - Double tap to skip on Reels: A double tap on the left side of a reel goes back 10 seconds and on the right side goes ahead 10 seconds, with Instagram's own...
+  - Find the reel you came from: Open a creator's profile from a reel, then their Reels tab, and it scrolls to that reel and labels it You just watched for a fe...
+  - Full screen Reels and Home: Hides the status bar and the navigation bar while Reels shows, and optionally on Home, your messages, stories, Explore or your...
+  - Hide AI-labeled reels: Leaves out reels that carry Instagram's own AI label.
+  - Hide lives in Reels: Leaves out the live broadcasts Instagram puts between reels in the Reels tab and when you swipe through reels from Explore.
+  - Hide reels by caption words: Leaves out reels whose caption holds a word or phrase from your list, or is in a language you don't keep.
+  - Hide reels with few views: Leaves out reels in the Reels tab outside numbers you pick: views, likes, comments, shares, saves, likes and comments per 1,000...
+  - Hide the 2x popup on Reels: Takes the 2x label off a reel while you hold it to play faster.
+  - Keep Reels auto scroll on: Keeps Instagram's auto scroll in Reels turned on after you leave Reels or restart Instagram, until you turn it off yourself.
+  - Keep the Reels top bar: Keeps the Reels title, the Friends tab and the buttons beside them at the top while you swipe through reels.
+  - Pinch to zoom on Reels: Lets you zoom into a playing reel with two fingers, the way a photo zooms.
+  - Show a reel's exact time: Adds the date and time a reel was posted under the author's name, like Oct 2, 3:45 PM, with the seconds or how long ago (1d 2h...
+  - Stop Reels scrolling: Stops a swipe in Reels from moving to the next reel, so you stay on the one you opened, with switches that leave reels from a p...
+  - Turn off double tap to like: Stops a double tap on a post or reel from liking it, and the heart doesn't show.
+
+[Settings] (6)
+  - Clear the media cache: Frees storage by deleting Instagram's saved copies of photos and videos once they pass a size you pick, 500 MB to start.
+  - Hide rows in Instagram's settings: Lets you take the rows you don't use off Instagram's own Settings and activity screen.
+  - HushGram launch screen: Shows HushGram's logo instead of Instagram's on the screen you see while Instagram starts, on Android 13 and newer, and can fil...
+  - HushGram settings: Adds a HushGram settings page to Instagram.
+  - Pick the app icon: Lets you pick the icon Instagram shows on your home screen: Instagram's own, HushGram's, Instagram's glyph on black, on plum, o...
+  - Select all in Your activity: Adds Select all beside Select on the photo and video grids in Your activity, so you can tick every post, reel or like at once.
+
+[Stories] (16)
+  - Hide Follow on stories: Takes the Follow button off the top of stories from accounts you don't follow.
+  - Hide suggested stories: Removes stories from accounts you don't follow from the row at the top of Home.
+  - iOS look for shared posts: A post you share to your story gets a bigger card with a soft shadow and a semibold name, the way the iPhone app draws it.
+  - Keep stories playing while zooming: Keeps a story playing while you pinch to zoom it, instead of pausing it.
+  - Loop a story: Plays a story again from the start when it ends, instead of moving on to the next one.
+  - See who a story mentions: Adds a small label in a story's header showing how many accounts it mentions.
+  - Seek bar on stories: Shows a bar near the bottom of a video story that you can drag to jump to any point in the video.
+  - Show a story's exact time: Shows the date and time a story was posted, like Oct 2, 3:45 PM, instead of how long ago.
+  - Smooth story opening: Opens a story from the stories row with a slower, gentler zoom instead of Instagram's quick spring.
+  - Stop Story auto-advance: Keeps each story on screen until you tap or swipe.
+  - Stop swipe up to reply: Stops a swipe up on someone's story from opening the reply box and its reactions.
+  - Stories priority: Puts the accounts on your list first in the stories row at the top of Home while they have a story you haven't watched.
+  - Story ring size: Draws the rings in the stories row at the top of Home smaller, so more fit on screen, or larger, the ring of a story you haven'...
+  - Story rings on saved posts: Shows the story ring around the author's picture on posts you saved, as Home does, and a tap on it opens their story.
+  - Story text fonts: Adds fonts you pick from your phone (.ttf or .otf files) to the story text editor alongside Instagram's own fonts, and can draw...
+  - Thicker story progress bar: Draws the progress bar along the top of a story twice or three times as thick.
+
+[Updates] (5)
+  - Change version code [Opt-in]: Stops Google Play from offering Meta's updates over your patched Instagram.
+  - GmsCore support [Opt-in]: For a phone that runs microG-RE in place of Google Play services.
+  - Install next to Instagram [Opt-in]: Installs this build as a second Instagram beside your normal one, with its own data and sign-in.
+  - Remove build expired popup: Stops Instagram from locking you out with a screen that says this version is too old.
+  - Run without Play services: Keeps Instagram from closing right after you sign in on a phone without Google Play services, such as one with microG.
