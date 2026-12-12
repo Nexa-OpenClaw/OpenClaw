@@ -1,6 +1,7 @@
 package app.custom.instagram.extension.download;
 
 import android.app.Activity;
+import android.content.Context;
 
 import java.util.List;
 
@@ -23,6 +24,10 @@ public final class ReelDownload {
         } catch (Throwable ignored) {
             return false;
         }
+    }
+
+    public static boolean isEnabled() {
+        return enabled();
     }
 
     public static boolean offer(int allowed) {
@@ -49,17 +54,23 @@ public final class ReelDownload {
         }
     }
 
+    public static boolean saveFromShare(Object media) {
+        return save(null, media, null);
+    }
+
     public static boolean save(Object option, Object media, Activity activity) {
-        if (!enabled() || media == null || activity == null) return false;
+        if (!enabled() || media == null) return false;
+        Context ctx = activity != null ? activity : ExtensionContext.getContext();
+        if (ctx == null) return false;
         String videoUrl = InstagramMedia.bestVideoUrl(media);
         String username = InstagramMedia.ownerUsername(media);
         if (videoUrl != null) {
-            MediaDownloader.download(activity, videoUrl, username, true, "mp4");
+            MediaDownloader.download(ctx, videoUrl, username, true, "mp4");
             return true;
         }
         String imageUrl = InstagramMedia.bestImageUrl(media);
         if (imageUrl != null) {
-            MediaDownloader.download(activity, imageUrl, username, false, "jpg");
+            MediaDownloader.download(ctx, imageUrl, username, false, "jpg");
             return true;
         }
         return false;

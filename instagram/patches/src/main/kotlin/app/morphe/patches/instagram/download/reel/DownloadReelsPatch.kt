@@ -19,6 +19,7 @@ import app.morphe.patches.instagram.misc.extension.instagramExtensionPatch
 import app.morphe.patches.instagram.misc.settings.customizationSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.util.loadsString
+import app.morphe.util.parameterRegister
 import app.morphe.util.pandoGetter
 import app.morphe.util.readOnly
 import app.morphe.util.requireLocals
@@ -60,6 +61,8 @@ private const val WITHHOLD = "$REEL_DOWNLOAD->withhold(I)Z"
 private const val OFFER_ROW = "$REEL_DOWNLOAD->offerRow(ILjava/lang/Object;)Z"
 private const val WITHHOLD_ROW = "$REEL_DOWNLOAD->withholdRow(I)Z"
 private const val SAVE = "$REEL_DOWNLOAD->save(Ljava/lang/Object;Ljava/lang/Object;Landroid/app/Activity;)Z"
+private const val SAVE_FROM_SHARE = "$REEL_DOWNLOAD->saveFromShare(Ljava/lang/Object;)Z"
+private const val IS_ENABLED = "$REEL_DOWNLOAD->isEnabled()Z"
 private const val ADD_TO = "$REEL_DOWNLOAD->addTo(Ljava/util/List;Ljava/lang/Object;)V"
 
 @Suppress("unused")
@@ -94,7 +97,8 @@ private fun BytecodePatchContext.offerDownloadOnEveryReel() {
     }
 
     val handler = onlyLoaderOf(EDITING_TOOLS_QUERY, "handler of the reel menu")
-    val eligible = downloadCheck()
+    val flow = onlyLoaderOf(ELIGIBILITY_PATH, "download flow")
+    val eligible = downloadCheck(flow)
     if (AccessFlags.STATIC.isSet(handler.accessFlags) ||
         handler.parameterTypes.map(Any::toString) != listOf(OPTION) ||
         handler.returnType != "V"
@@ -165,6 +169,40 @@ private fun BytecodePatchContext.offerDownloadOnEveryReel() {
         """,
         ExternalLabel("handle", menu.getInstruction(0)),
     )
+
+    // Enable Download button in the Share sheet for all reels.
+    val mutableEligible = mutable(eligible)
+    mutableEligible.requireLocals(PATCH, 1)
+    mutableEligible.addInstructionsWithLabels(
+        0,
+        """
+            invoke-static {}, $IS_ENABLED
+            move-result v0
+            if-eqz v0, :original
+            const/4 v0, 0x1
+            return v0
+        """,
+        ExternalLabel("original", mutableEligible.getInstruction(0)),
+    )
+
+    // Intercept Share sheet Download flow so it downloads without watermark and with audio.
+    val flowMediaIdx = flow.parameterTypes.indexOfFirst { it.toString() == MEDIA }
+    if (flow.returnType == "V" && flowMediaIdx >= 0) {
+        val mutableFlow = mutable(flow)
+        mutableFlow.requireLocals(PATCH, 1)
+        val mediaReg = mutableFlow.parameterRegister(flowMediaIdx)
+        mutableFlow.addInstructionsWithLabels(
+            0,
+            """
+                move-object/from16 v0, $mediaReg
+                invoke-static { v0 }, $SAVE_FROM_SHARE
+                move-result v0
+                if-eqz v0, :original
+                return-void
+            """,
+            ExternalLabel("original", mutableFlow.getInstruction(0)),
+        )
+    }
 }
 
 private fun BytecodePatchContext.writeMediaBridges() {
@@ -253,8 +291,7 @@ private fun BytecodePatchContext.reelRowAdder(helperType: String): Method {
         ?: throw PatchException("$PATCH: expected 1 row adder on $helperType, found ${adders.size}")
 }
 
-private fun BytecodePatchContext.downloadCheck(): Method {
-    val flow = onlyLoaderOf(ELIGIBILITY_PATH, "download flow")
+private fun BytecodePatchContext.downloadCheck(flow: Method): Method {
     val asked = calls(flow, flow.definingClass)
     val checks = classDefBy(flow.definingClass).methods.filter { method ->
         val takes = method.parameterTypes.map(Any::toString)
