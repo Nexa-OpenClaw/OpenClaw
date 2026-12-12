@@ -208,19 +208,10 @@ internal fun BytecodePatchContext.uniqueMethod(
     what: String,
     fingerprint: Fingerprint,
 ): MutableMethod {
-    val matches = mutableListOf<MutableMethod>()
-    classDefForEach { classDef ->
-        for (method in classDef.methods) {
-            if (fingerprint.matchOrNull(method, classDef) != null) {
-                matches += mutableClassDefBy(classDef.type).methods.single {
-                    it.name == method.name && it.returnType == method.returnType &&
-                        it.parameterTypes.map(Any::toString) == method.parameterTypes.map(Any::toString)
-                }
-            }
-        }
-    }
-    return matches.singleOrNull()
+    val matches = fingerprint.matchAllOrNull().orEmpty().toList()
+    val match = matches.singleOrNull()
         ?: throw PatchException("$patch: expected one $what, found ${matches.size}")
+    return match.method
 }
 
 internal fun ClassDef.originalName(): String? =
