@@ -13,7 +13,7 @@
 -keepattributes RuntimeInvisibleTypeAnnotations
 # Extension classes are called from injected target bytecode and by reflection.
 # Keep the extension namespace intact while allowing unrelated Morphe classes to shrink.
--keep class app.hushgram.extension.** {
+-keep class app.custom.instagram.extension.** {
   *;
 }
 # Proguard can strip away kotlin intrinsics methods that are used by extension Kotlin code. Unclear why.
