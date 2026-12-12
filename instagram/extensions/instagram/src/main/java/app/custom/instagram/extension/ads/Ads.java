@@ -16,8 +16,14 @@ import app.custom.instagram.extension.settings.ExtensionContext;
 @SuppressWarnings("unused")
 public final class Ads {
     private static final String KEY_BLOCK_ADS = "block_ads";
+    private static final String KEY_HIDE_THREADS = "hide_threads";
     private static final Set<String> AD_UNITS = Collections.unmodifiableSet(
             new HashSet<>(Arrays.asList("INTENT_AWARE_AD_PIVOT", "STAND_ALONE_MULTI_AD_PIVOT")));
+    private static final Set<String> THREADS_UNITS = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
+            "THREADS_IN_FEED_UNIT", "TIFU_IN_EXPLORE", "EOF_TIFU", "KICKSTART_FEED_UNIT",
+            "COMMUNITIES_IN_FEED_UNIT", "SMSL_IN_FEED_UNIT", "LIVE_CHAT_IN_FEED_UNIT",
+            "SPORT_GAME_IN_FEED_UNIT", "THREADS_IN_FEED_UNIT_MUSE", "VERTICALS_IN_FEED_UNIT"
+    )));
     private static final ConcurrentHashMap<Class<?>, Field[]> ENUM_FIELDS_CACHE = new ConcurrentHashMap<>();
 
     private Ads() {
@@ -33,16 +39,26 @@ public final class Ads {
         }
     }
 
-    /** Filters parsed feed items for ad pivot units and sponsored posts. */
+    /** Filters parsed feed items for ad pivot units, sponsored posts, and Threads promo units. */
     public static Object feedItem(Object item) {
         if (item == null) return null;
         try {
+            if (hideThreads() && hasEnumKind(item, THREADS_UNITS)) return null;
             if (!hide()) return item;
-            if (isAdUnit(item)) return null;
+            if (hasEnumKind(item, AD_UNITS)) return null;
             if (sponsored(item) == 1) return null;
             return item;
         } catch (Throwable ignored) {
             return item;
+        }
+    }
+
+    private static boolean hideThreads() {
+        try {
+            return ExtensionContext.getContext() != null
+                    && ExtensionContext.getBoolean(KEY_HIDE_THREADS, true);
+        } catch (Throwable ignored) {
+            return false;
         }
     }
 
@@ -73,11 +89,11 @@ public final class Ads {
         return 0;
     }
 
-    private static boolean isAdUnit(Object item) throws IllegalAccessException {
+    private static boolean hasEnumKind(Object item, Set<String> kinds) throws IllegalAccessException {
         Field[] fields = enumFields(item.getClass());
         for (Field field : fields) {
             Object value = field.get(item);
-            if (value instanceof Enum && AD_UNITS.contains(((Enum<?>) value).name())) {
+            if (value instanceof Enum && kinds.contains(((Enum<?>) value).name())) {
                 return true;
             }
         }

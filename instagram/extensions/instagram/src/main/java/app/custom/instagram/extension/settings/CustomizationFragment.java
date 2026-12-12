@@ -77,6 +77,11 @@ public final class CustomizationFragment extends DialogFragment {
                 true,
                 "Block Ads",
                 "Hide ads in feed, posts, reels, stories, and comments.");
+        addSwitchRow(list, theme,
+                "hide_threads",
+                true,
+                "Hide Threads",
+                "Remove Threads promo cards from your feed.");
 
         addSectionHeader(list, theme, "Privacy");
         addSwitchRow(list, theme,
@@ -84,6 +89,23 @@ public final class CustomizationFragment extends DialogFragment {
                 false,
                 "Ghost Mode",
                 "Watch stories anonymously without appearing in the viewer list.");
+        addSwitchRow(list, theme,
+                "sanitize_links",
+                true,
+                "Sanitize Sharing Links",
+                "Strip ?igsh= and other tracking parameters when copying or sharing links.");
+        addSwitchRow(list, theme,
+                "external_browser",
+                true,
+                "Open Links in External Browser",
+                "Open web links in your default browser instead of Instagram's in-app browser.");
+
+        addSectionHeader(list, theme, "Fixes");
+        addSwitchRow(list, theme,
+                "remove_build_expired",
+                true,
+                "Remove Build Expired Popup",
+                "Stop Instagram's \"Update Instagram\" lockout popup.");
 
         addExpandableDownloadTree(list, theme);
         addExpandableCommentsTree(list, theme);
