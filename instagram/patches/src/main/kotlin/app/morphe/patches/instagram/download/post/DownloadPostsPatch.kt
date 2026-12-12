@@ -7,6 +7,7 @@ import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.instagram.download.INSTAGRAM_MEDIA
 import app.morphe.patches.instagram.download.MEDIA
@@ -42,6 +43,8 @@ import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.formats.Instruction35c
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
+import com.android.tools.smali.dexlib2.immutable.ImmutableMethodImplementation
 import com.android.tools.smali.dexlib2.immutable.reference.ImmutableFieldReference
 
 private const val PATCH = "Download posts"
@@ -246,24 +249,50 @@ private fun BytecodePatchContext.offerDownloadOnEveryPost() {
             return p0
         """,
     )
-    rowStub.addInstructions(
-        0,
-        """
-            check-cast p0, $type
-            iget-object v0, p0, ${menuFound.state}
-            sget-object v1, ${others.kind}
-            sget-object v2, $DOWNLOAD
-            iget-object v3, v0, ${others.context}
-            invoke-virtual { v3 }, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-            move-result-object v3
-            const v4, ${others.label}
-            invoke-virtual { v3, v4 }, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
-            move-result-object v3
-            const/4 v4, 0x0
-            invoke-static { v0, v1, v2, v3, p1, v4 }, ${others.adder}
-            return-void
-        """,
-    )
+    val adderParams = others.adder.parameterTypes.map(Any::toString)
+    val n = adderParams.size
+    val tempReg = n
+    val argSetup = adderParams.mapIndexed { i, paramType ->
+        when (paramType) {
+            others.stateType -> "iget-object v$i, p0, ${menuFound.state}"
+            others.kind.type -> "sget-object v$i, ${others.kind}"
+            OPTION -> "sget-object v$i, $DOWNLOAD"
+            CHAR_SEQUENCE -> """
+                iget-object v$i, p0, ${menuFound.state}
+                iget-object v$i, v$i, ${others.context}
+                invoke-virtual { v$i }, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+                move-result-object v$i
+                const v$tempReg, ${others.label}
+                invoke-virtual { v$i, v$tempReg }, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
+                move-result-object v$i
+            """.trimIndent()
+            ARRAY_LIST -> "move-object/from16 v$i, p1"
+            else -> "const/4 v$i, 0x0"
+        }
+    }.joinToString("\n")
+
+    bridges.methods.remove(rowStub)
+    val replacedRowStub = ImmutableMethod(
+        rowStub.definingClass,
+        rowStub.name,
+        rowStub.parameters,
+        rowStub.returnType,
+        rowStub.accessFlags,
+        rowStub.annotations,
+        rowStub.hiddenApiRestrictions,
+        ImmutableMethodImplementation(n + 3, emptyList(), null, null),
+    ).toMutable().apply {
+        addInstructions(
+            0,
+            """
+                check-cast p0, $type
+                $argSetup
+                invoke-static/range { v0 .. v${n - 1} }, ${others.adder}
+                return-void
+            """.trimIndent(),
+        )
+    }
+    bridges.methods.add(replacedRowStub)
 
     writeBridges()
     writeImageBridges()
