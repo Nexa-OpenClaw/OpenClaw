@@ -241,4 +241,46 @@ final class InstagramTheme {
             return PixelFormat.TRANSLUCENT;
         }
     }
+
+    /** Monochrome 24dp comment bubble icon matching Instagram's outline icons. */
+    static final class CommentIcon extends Drawable {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+        CommentIcon(int color, float strokeWidth) {
+            paint.setColor(color);
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(strokeWidth);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeJoin(Paint.Join.ROUND);
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            float w = getBounds().width();
+            float h = getBounds().height();
+            float cx = w * 0.5f;
+            float cy = h * 0.46f;
+            float r = w * 0.32f;
+            canvas.drawCircle(cx, cy, r, paint);
+            float tailX = w * 0.28f;
+            float tailY = h * 0.72f;
+            canvas.drawLine(tailX, tailY, w * 0.22f, h * 0.84f, paint);
+            canvas.drawLine(w * 0.22f, h * 0.84f, w * 0.40f, h * 0.76f, paint);
+        }
+
+        @Override
+        public void setAlpha(int alpha) {
+            paint.setAlpha(alpha);
+        }
+
+        @Override
+        public void setColorFilter(ColorFilter colorFilter) {
+            paint.setColorFilter(colorFilter);
+        }
+
+        @Override
+        public int getOpacity() {
+            return PixelFormat.TRANSLUCENT;
+        }
+    }
 }
